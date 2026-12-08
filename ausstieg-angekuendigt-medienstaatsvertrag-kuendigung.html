@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<link rel="stylesheet" href="/fonts.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ausstieg angekündigt: Was Sachsen-Anhalt kann und was nicht | rundfunkkritik.de</title>
+<meta name="description" content="Siegmund will die Medienstaatsverträge kündigen, ARD und ZDF melden rund zehn Milliarden Euro Einnahmen. Zeitleiste der Ankündigungen und was rechtlich möglich ist.">
+<style>
+  :root {
+    --navy: #1a2744;
+    --pergament: #f5f0e8;
+    --rot: #c0392b;
+    --gold: #c9a84c;
+    --ocean: #1a5276;
+    --text-dark: #1c1c1c;
+    --text-mid: #3a3a3a;
+    --text-light: #6b6b6b;
+    --border: #d4c9b0;
+    --bg-warm: #faf7f2;
+    --warn-bg: #fdf6ec;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { font-size: 18px; scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg-warm);
+    color: var(--text-dark);
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-weight: 300;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── HEADER ─── */
+  .site-header {
+    background: var(--navy);
+    padding: 0.75rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .site-header a {
+    color: var(--pergament);
+    text-decoration: none;
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    letter-spacing: 0.04em;
+    opacity: 0.85;
+  }
+  .site-header a:hover { opacity: 1; }
+  .site-header span { color: var(--gold); opacity: 0.5; }
+
+  /* ─── HERO ─── */
+  .article-hero {
+    background: var(--navy);
+    padding: 4rem 2rem 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .article-hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 40px,
+      rgba(201,168,76,0.04) 40px,
+      rgba(201,168,76,0.04) 41px
+    );
+  }
+  .hero-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .rubrik {
+    display: inline-block;
+    background: var(--rot);
+    color: white;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+  .article-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 900;
+    color: var(--pergament);
+    line-height: 1.15;
+    margin-bottom: 1.25rem;
+    letter-spacing: -0.01em;
+  }
+  .article-hero h1 em {
+    color: var(--gold);
+    font-style: italic;
+  }
+  .article-hero .deck {
+    font-family: 'Crimson Pro', serif;
+    font-size: 1.2rem;
+    color: rgba(245,240,232,0.78);
+    font-weight: 300;
+    line-height: 1.6;
+    max-width: 700px;
+    margin-bottom: 2rem;
+  }
+  .meta-bar {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    color: rgba(245,240,232,0.45);
+    text-transform: uppercase;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(201,168,76,0.25);
+  }
+  .meta-bar strong { color: var(--gold); }
+
+  /* ─── MAIN LAYOUT ─── */
+  .article-wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 3.5rem 2rem 5rem;
+  }
+
+  /* ─── DISCLAIMER BOX ─── */
+  .disclaimer {
+    background: var(--warn-bg);
+    border-left: 4px solid var(--gold);
+    padding: 1.4rem 1.75rem;
+    margin-bottom: 3rem;
+    font-size: 0.92rem;
+    color: var(--text-mid);
+    line-height: 1.65;
+  }
+  .disclaimer strong {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  /* ─── TYPOGRAPHY ─── */
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin: 3rem 0 1rem;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+  h2::before {
+    content: '§ ';
+    color: var(--gold);
+    font-style: italic;
+  }
+  h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--ocean);
+    margin: 2rem 0 0.75rem;
+    font-style: italic;
+  }
+
+  p {
+    margin-bottom: 1.3rem;
+    font-size: 1rem;
+    color: var(--text-dark);
+  }
+
+  a { color: var(--ocean); text-decoration: underline; text-underline-offset: 3px; }
+  a:hover { color: var(--rot); }
+
+  strong { font-weight: 600; color: var(--text-dark); }
+
+  /* ─── FAKTENTABELLE ─── */
+  .timeline {
+    margin: 2.5rem 0;
+    border: 1px solid var(--border);
+    background: white;
+  }
+  .timeline-header {
+    background: var(--navy);
+    padding: 0.75rem 1.25rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    border-bottom: 1px solid var(--border);
+  }
+  .timeline-item:last-child { border-bottom: none; }
+  .timeline-date {
+    background: var(--pergament);
+    padding: 0.85rem 1rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--navy);
+    font-weight: 500;
+    display: flex;
+    align-items: flex-start;
+    border-right: 1px solid var(--border);
+    line-height: 1.4;
+  }
+  .timeline-text {
+    padding: 0.85rem 1.25rem;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: var(--text-mid);
+  }
+  .timeline-text strong { color: var(--navy); }
+
+  /* ─── FINANZ-KASTEN ─── */
+  .finanz-box {
+    background: var(--navy);
+    color: var(--pergament);
+    padding: 2rem 2rem;
+    margin: 2.5rem 0;
+  }
+  .finanz-box .fb-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.25rem;
+  }
+  .finanz-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    font-size: 0.92rem;
+    gap: 1rem;
+  }
+  .finanz-row:last-child { border-bottom: none; }
+  .finanz-row .label { color: rgba(245,240,232,0.7); flex: 1; }
+  .finanz-row .value { color: var(--gold); font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; white-space: nowrap; }
+  .finanz-row .value.red { color: #e67e73; }
+
+  /* ─── NAMEN-KASTEN ─── */
+  .namen-kasten {
+    background: var(--pergament);
+    border: 1px solid var(--border);
+    padding: 1.5rem 1.75rem;
+    margin: 2.5rem 0;
+  }
+  .namen-kasten .nk-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    margin-bottom: 1rem;
+  }
+  .namen-entry {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.4rem 2rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.92rem;
+    align-items: baseline;
+  }
+  .namen-entry:last-child { border-bottom: none; }
+  .namen-entry .original { font-weight: 600; color: var(--navy); }
+  .namen-entry .uebersetzung { color: var(--text-mid); font-style: italic; }
+  .namen-entry .anmerkung {
+    grid-column: 1 / -1;
+    font-size: 0.82rem;
+    color: var(--text-light);
+    margin-top: 0.1rem;
+  }
+
+  /* ─── NICHT-BEHAUPTUNG ─── */
+  .nicht-box {
+    background: #f0f4f8;
+    border-left: 4px solid var(--rot);
+    padding: 1.5rem 1.75rem;
+    margin: 3rem 0;
+  }
+  .nicht-box .nb-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--rot);
+    margin-bottom: 0.85rem;
+  }
+  .nicht-box ul {
+    list-style: none;
+    padding: 0;
+  }
+  .nicht-box ul li {
+    font-size: 0.92rem;
+    color: var(--text-mid);
+    padding: 0.3rem 0;
+    padding-left: 1.25rem;
+    position: relative;
+    line-height: 1.55;
+  }
+  .nicht-box ul li::before {
+    content: '✗';
+    position: absolute;
+    left: 0;
+    color: var(--rot);
+    font-size: 0.75rem;
+    top: 0.4rem;
+  }
+
+  /* ─── QUELLENVERZEICHNIS ─── */
+  .quellen {
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 2px solid var(--border);
+  }
+  .quellen h2 { font-size: 1.2rem; }
+  .quellen ol {
+    padding-left: 1.4rem;
+    margin-top: 1rem;
+  }
+  .quellen ol li {
+    font-size: 0.82rem;
+    color: var(--text-light);
+    margin-bottom: 0.5rem;
+    line-height: 1.5;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .quellen ol li a {
+    color: var(--ocean);
+    word-break: break-all;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--navy);
+    padding: 2rem;
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    color: rgba(245,240,232,0.35);
+    text-transform: uppercase;
+  }
+
+  /* ─── REVEAL ANIMATION ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ─── PULL QUOTE ─── */
+  blockquote {
+    margin: 2.5rem 0;
+    padding: 1.5rem 2rem;
+    border-left: 3px solid var(--gold);
+    background: rgba(201,168,76,0.06);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-style: italic;
+    color: var(--navy);
+    line-height: 1.55;
+  }
+  blockquote cite {
+    display: block;
+    margin-top: 0.75rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    font-style: normal;
+  }
+
+  @media (max-width: 600px) {
+    .timeline-item { grid-template-columns: 1fr; }
+    .timeline-date { border-right: none; border-bottom: 1px solid var(--border); }
+    .namen-entry { grid-template-columns: 1fr; }
+    .artikel-hero h1 { font-size: 1.8rem; }
+  }
+
+  .kz { position: relative; margin: 2rem 0 2.5rem; padding-left: 34px; }
+  .kz::before { content: ''; position: absolute; left: 11px; top: 0; bottom: 0; width: 2px; background: rgba(26,39,68,.15); }
+  .kz-progress { position: absolute; left: 11px; top: 0; width: 2px; height: 0; background: var(--rot); transition: height .15s linear; z-index: 1; }
+  .kz-group { position: relative; display: inline-block; margin: 1.4rem 0 .9rem; padding: .3rem .8rem; background: var(--navy); color: var(--gold); font-family: 'JetBrains Mono', monospace; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; }
+  .kz-group:first-child { margin-top: 0; }
+  .kz-item { position: relative; margin: 0 0 1rem; padding: .85rem 1.1rem; background: #fff; border: 1px solid var(--border); border-left: 4px solid var(--navy); opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease; }
+  .kz-item.in { opacity: 1; transform: none; }
+  .kz-dot { position: absolute; left: -31px; top: 1.05rem; width: 14px; height: 14px; border-radius: 50%; background: var(--pergament); border: 3px solid var(--navy); z-index: 2; transition: background .4s, border-color .4s; }
+  .kz-item.in .kz-dot { background: var(--rot); border-color: var(--rot); box-shadow: 0 0 0 4px rgba(192,57,43,.18); }
+  .kz-date { font-family: 'JetBrains Mono', monospace; font-size: .74rem; color: var(--rot); letter-spacing: .04em; margin-bottom: .25rem; }
+  .kz-title { font-weight: 700; color: var(--navy); margin-bottom: .2rem; }
+  .kz-text { font-size: .98rem; line-height: 1.55; }
+  .kz-tier { display: inline-block; margin-top: .4rem; font-family: 'JetBrains Mono', monospace; font-size: .66rem; color: var(--navy); opacity: .65; }
+  .kz-item.offen { border: 2px dashed var(--rot); border-left: 4px dashed var(--rot); background: var(--pergament); }
+  .kz-item.offen .kz-dot { background: var(--pergament); border-color: var(--rot); animation: kzpulse 2s infinite; }
+  .kz-item.offen.in .kz-dot { background: var(--pergament); }
+  @keyframes kzpulse { 0% { box-shadow: 0 0 0 0 rgba(192,57,43,.45); } 70% { box-shadow: 0 0 0 9px rgba(192,57,43,0); } 100% { box-shadow: 0 0 0 0 rgba(192,57,43,0); } }
+  @media (prefers-reduced-motion: reduce) { .kz-item { opacity: 1; transform: none; transition: none; } .kz-item.offen .kz-dot { animation: none; } .kz-progress { transition: none; } }
+</style>
+<meta property="og:image" content="https://www.rundfunkkritik.de/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+
+<header class="site-header">
+  <a href="index.html">rundfunkkritik.de</a>
+  <span>›</span>
+  <a href="index.html#mechanismen">Strukturanalyse</a>
+</header>
+
+<div class="article-hero">
+  <div class="hero-inner">
+    <div class="rubrik">Strukturanalyse · Finanzierung &amp; Staatsverträge</div>
+    <h1>Ausstieg <em>angekündigt</em>:<br>Was Sachsen-Anhalt kann<br>und was nicht</h1>
+    <p class="deck">
+      Siegmund will die Medienstaatsverträge kündigen. Zugleich melden ARD, ZDF und Deutschlandradio
+      rund zehn Milliarden Euro Einnahmen. Eine Zeitleiste der Ankündigungen und ein Überblick,
+      wie es rechtlich weitergehen kann.
+    </p>
+    <div class="meta-bar">
+      <div><strong>Veröffentlicht:</strong> 8. Dezember 2026</div>
+      <div><strong>Kategorie:</strong> Finanzierung · Staatsverträge · MDR</div>
+      <div><strong>Beleglage:</strong> Staatsverträge, Verfassungsblog, Correctiv, epd</div>
+    </div>
+  </div>
+</div>
+
+<main class="article-wrap">
+
+  <div class="disclaimer reveal">
+    <strong>Redaktioneller Hinweis</strong>
+    Dieser Artikel ordnet Ankündigungen und Zahlen ein. Er bewertet weder die AfD noch die Programme von ARD,
+    ZDF und Deutschlandradio. Mehrere Rechtsfragen sind ungeklärt. Wir nennen die Positionen der Rechtswissenschaftler
+    mit Namen und kennzeichnen, wo Quellen sich widersprechen. Stand: 8. Dezember 2026.
+  </div>
+
+  <h2 class="reveal">Der Anlass</h2>
+
+  <p class="reveal">
+    Am 7. Dezember 2026 meldet der Evangelische Pressedienst, dass ARD, ZDF und Deutschlandradio 2025
+    zusammen rund <strong>10,13 Milliarden Euro</strong> eingenommen haben, etwa 85 Prozent davon aus dem
+    Rundfunkbeitrag. Einen Tag später wählt der Landtag von Sachsen-Anhalt Ulrich Siegmund (AfD) zum
+    Ministerpräsidenten. Sein erstes Vorhaben steht seit Monaten fest: die Medienstaatsverträge kündigen.
+  </p>
+
+  <p class="reveal">
+    Beide Nachrichten treffen sich in einer Frage. Was kann ein einzelnes Land tun, und was sagt die Zahl
+    darüber, worum gestritten wird?
+  </p>
+
+  <h2 class="reveal">Die Zahl und ihre Zählweise</h2>
+
+  <p class="reveal">
+    Die zehn Milliarden tauchen in vielen Meldungen als Rekord auf. Wer sie nutzt, sollte sagen, was sie misst.
+    Sie umfassen die <strong>Gesamteinnahmen</strong> der Anstalten inklusive Werbung, Sponsoring und sonstiger Erträge.
+    Der Rundfunkbeitrag allein lag 2025 laut Beitragsservice bei 8,72 Milliarden Euro und damit leicht unter dem
+    Vorjahr. Den Höchstwert beim Beitragsaufkommen gab es 2023, nach einem bundesweiten Meldedatenabgleich.
+  </p>
+
+  <div class="finanz-box reveal">
+    <div class="fb-title">Einnahmen im Überblick (in Milliarden Euro)</div>
+    <div class="finanz-row"><span class="label">Gesamteinnahmen 2025 (epd, Jahresabschlüsse)</span><span class="value">10,13</span></div>
+    <div class="finanz-row"><span class="label">Gesamteinnahmen 2024 (epd, unbereinigt)</span><span class="value">10,39</span></div>
+    <div class="finanz-row"><span class="label">Gesamteinnahmen 2024 (nach ARD-Angabe ohne Doppelbuchungen)</span><span class="value">9,97</span></div>
+    <div class="finanz-row"><span class="label">Plan der Anstalten für 2026</span><span class="value">10,63</span></div>
+    <div class="finanz-row"><span class="label">Rundfunkbeitrag 2023 (bisheriges Hoch)</span><span class="value">9,02</span></div>
+    <div class="finanz-row"><span class="label">Rundfunkbeitrag 2024</span><span class="value">8,74</span></div>
+    <div class="finanz-row"><span class="label">Rundfunkbeitrag 2025</span><span class="value">8,72</span></div>
+    <div class="finanz-row"><span class="label">Monatlicher Beitrag pro Wohnung</span><span class="value">18,36 €</span></div>
+  </div>
+
+  <p class="reveal">
+    Die Meldung zum Jahr 2025 spricht von rund 160 Millionen Euro mehr als im Vorjahr. Das passt nur zur
+    bereinigten Zählung für 2024. Ob der epd diese Basis meint, sagt die Meldung nicht. Wer „Rekord“ schreibt,
+    sollte deshalb dazusagen, ob er die Gesamteinnahmen meint oder den Beitrag. Beim Beitrag sinkt die Summe seit 2023.
+  </p>
+
+  <p class="reveal">
+    Ob zehn Milliarden viel sind, ist eine Wertungsfrage. Der epd nennt das System das umsatzstärkste
+    öffentlich-rechtliche der Welt. Ein Vergleich der Summen sagt noch nichts über Aufgaben und Leistung.
+  </p>
+
+  <h2 class="reveal">Die Ankündigungen: eine Zeitleiste</h2>
+
+  <p class="reveal">
+    Von der Verfassungsänderung im Mai bis zu den offenen Terminen der nächsten Wochen. Die gestrichelten Karten
+    sind noch nicht entschieden.
+  </p>
+
+  <div class="kz" id="kz">
+    <div class="kz-progress" id="kzp"></div>
+    <div class="kz-group">Vorgeschichte</div>
+    <div class="kz-item"><span class="kz-dot"></span>
+      <div class="kz-date">Mai 2026</div>
+      <div class="kz-title">Verfassung geändert</div>
+      <div class="kz-text">Der Landtag von Sachsen-Anhalt ändert die Landesverfassung. Seither braucht auch die Kündigung von Staatsverträgen einen Landtagsbeschluss.</div>
+      <span class="kz-tier">Tier 2 · Correctiv, Verfassungsblog</span>
+    </div>
+    <div class="kz-item"><span class="kz-dot"></span>
+      <div class="kz-date">Vor der Wahl</div>
+      <div class="kz-title">Sofortprogramm der AfD</div>
+      <div class="kz-text">Maßnahme Nummer eins im Programm für die ersten 100 Tage: die Rundfunkstaatsverträge kündigen.</div>
+      <span class="kz-tier">Tier 2 · web.de, ZDFheute</span>
+    </div>
+    <div class="kz-group">Nach der Wahl</div>
+    <div class="kz-item"><span class="kz-dot"></span>
+      <div class="kz-date">6. September</div>
+      <div class="kz-title">Wahlabend</div>
+      <div class="kz-text">Die AfD wird stärkste Kraft und stellt 39 der 83 Abgeordneten. Spitzenkandidat Ulrich Siegmund sagt in der ARD, er wolle den Medienstaatsvertrag „natürlich kündigen“.</div>
+      <span class="kz-tier">Tier 2 · dpa über news.de, Berliner Zeitung</span>
+    </div>
+    <div class="kz-item"><span class="kz-dot"></span>
+      <div class="kz-date">7. September</div>
+      <div class="kz-title">Bekräftigung in Berlin</div>
+      <div class="kz-text">Siegmund erneuert seine Kritik am öffentlich-rechtlichen Rundfunk und will den Rundfunkbeitrag abschaffen. Reporter ohne Grenzen sieht seine Warnung bestätigt, der Journalisten-Verband weist Siegmunds Vorwürfe zurück.</div>
+      <span class="kz-tier">Tier 2 · epd über evangelisch.de</span>
+    </div>
+    <div class="kz-item"><span class="kz-dot"></span>
+      <div class="kz-date">10. September</div>
+      <div class="kz-title">Gutachten</div>
+      <div class="kz-text">Laut Gutachten der Staatsrechtlerin Paulina Starski würde eine Kündigung das Mediensystem erschüttern, aber nur Sachsen-Anhalt träte aus. Der Vertrag bliebe für die übrigen Länder bestehen.</div>
+      <span class="kz-tier">Tier 2 · beck-aktuell</span>
+    </div>
+    <div class="kz-item"><span class="kz-dot"></span>
+      <div class="kz-date">15. September</div>
+      <div class="kz-title">Parlamentsvorbehalt</div>
+      <div class="kz-text">Der Verfassungsblog vertritt die These, dass der Landtag der Kündigung zustimmen muss.</div>
+      <span class="kz-tier">Tier 2 · Verfassungsblog</span>
+    </div>
+    <div class="kz-group">Herbst</div>
+    <div class="kz-item"><span class="kz-dot"></span>
+      <div class="kz-date">12. November</div>
+      <div class="kz-title">Medienausschuss</div>
+      <div class="kz-text">AfD und BSW lehnen im Ausschuss mit 6 zu 5 Stimmen den Digitalen Medienstaatsvertrag ab und bringen die Kündigung bestehender Verträge ins Spiel. Medienrechtler Dieter Dörr: keine unmittelbaren rechtlichen Folgen.</div>
+      <span class="kz-tier">Tier 2 · Correctiv, turi2</span>
+    </div>
+    <div class="kz-item"><span class="kz-dot"></span>
+      <div class="kz-date">16. November</div>
+      <div class="kz-title">Länder prüfen Ausweg</div>
+      <div class="kz-text">Die Ministerpräsidentenkonferenz soll am 10. Dezember über eine Abkehr vom Einstimmigkeitsprinzip beraten. Künftig könnten 15 statt 16 Länder genügen.</div>
+      <span class="kz-tier">Tier 2/3 · turi2, FAZ nach Apollo News</span>
+    </div>
+    <div class="kz-item"><span class="kz-dot"></span>
+      <div class="kz-date">30. November</div>
+      <div class="kz-title">Faktencheck</div>
+      <div class="kz-text">Correctiv stellt klar: Siegmund hat die GEZ nicht abgeschafft, der Rundfunkbeitrag bleibt bei 18,36 Euro.</div>
+      <span class="kz-tier">Tier 2 · Correctiv</span>
+    </div>
+    <div class="kz-item"><span class="kz-dot"></span>
+      <div class="kz-date">Vor dem 8. Dezember</div>
+      <div class="kz-title">Wahltermin vorgezogen</div>
+      <div class="kz-text">Die Wahl des Ministerpräsidenten wird vom 15. auf den 8. Dezember vorgezogen. Siegmund nennt als Ziel, den Medienstaatsvertrag im Dezember zu kündigen.</div>
+      <span class="kz-tier">Tier 2/3 · Verfassungsblog, Apollo News</span>
+    </div>
+    <div class="kz-group">Diese Woche</div>
+    <div class="kz-item"><span class="kz-dot"></span>
+      <div class="kz-date">4. Dezember</div>
+      <div class="kz-title">Frist als Hürde</div>
+      <div class="kz-text">Der Verfassungsblog hält eine wirksame Kündigung noch in diesem Jahr für kaum erreichbar, weil die Regierung den Landtag vier Wochen vorher informieren muss.</div>
+      <span class="kz-tier">Tier 2 · Verfassungsblog</span>
+    </div>
+    <div class="kz-item"><span class="kz-dot"></span>
+      <div class="kz-date">7. Dezember</div>
+      <div class="kz-title">Die Zahl</div>
+      <div class="kz-text">Der epd meldet für 2025 Gesamteinnahmen von ARD, ZDF und Deutschlandradio von rund 10,13 Milliarden Euro.</div>
+      <span class="kz-tier">Tier 2 · epd über digitalfernsehen.de</span>
+    </div>
+    <div class="kz-item"><span class="kz-dot"></span>
+      <div class="kz-date">8. Dezember</div>
+      <div class="kz-title">Siegmund gewählt</div>
+      <div class="kz-text">44 von 83 Stimmen im zweiten Wahlgang. Die Wahl war geheim.</div>
+      <span class="kz-tier">Tier 2 · ZDFheute</span>
+    </div>
+    <div class="kz-group">Offen</div>
+    <div class="kz-item offen"><span class="kz-dot"></span>
+      <div class="kz-date">10. Dezember</div>
+      <div class="kz-title">Ministerpräsidentenkonferenz</div>
+      <div class="kz-text">Beratung über die Abkehr vom Einstimmigkeitsprinzip bei Medienstaatsverträgen.</div>
+      <span class="kz-tier">Tier 2 · turi2</span>
+    </div>
+    <div class="kz-item offen"><span class="kz-dot"></span>
+      <div class="kz-date">15. bis 17. Dezember</div>
+      <div class="kz-title">Landtagssitzung</div>
+      <div class="kz-text">Medien nennen die Sitzung als möglichen Termin für einen Kündigungsbeschluss. Ob er auf der Tagesordnung steht, ist offen.</div>
+      <span class="kz-tier">Tier 2 · Verfassungsblog, Der Freitag</span>
+    </div>
+    <div class="kz-item offen"><span class="kz-dot"></span>
+      <div class="kz-date">31. Dezember</div>
+      <div class="kz-title">Ende des Kalenderjahres</div>
+      <div class="kz-text">Kündigungen zum Jahresende müssen gegenüber der Konferenz der Regierungschefs erklärt werden. Verstreicht das Jahr, verschiebt sich der Austritt laut Verfassungsblog auf Ende 2029.</div>
+      <span class="kz-tier">Tier 1/2 · § 116 MStV, Verfassungsblog</span>
+    </div>
+    <div class="kz-item offen"><span class="kz-dot"></span>
+      <div class="kz-date">1. Quartal 2027</div>
+      <div class="kz-title">Bundesverfassungsgericht</div>
+      <div class="kz-text">Eine weitere Entscheidung zur Rundfunkfinanzierung wird erwartet.</div>
+      <span class="kz-tier">Tier 2 · Correctiv</span>
+    </div>
+    <div class="kz-item offen"><span class="kz-dot"></span>
+      <div class="kz-date">Ende 2027 oder 2028</div>
+      <div class="kz-title">Möglicher Austritt</div>
+      <div class="kz-text">Bei einer wirksamen Kündigung aus dem Medienstaatsvertrag: Ende 2027 (Verfassungsblog) oder Ende 2028 (Correctiv). Aus dem MDR-Staatsvertrag: Ende 2028.</div>
+      <span class="kz-tier">Tier 2 · Quellen uneinig</span>
+    </div>
+  </div>
+
+  <h2 class="reveal">Was ein einzelnes Land kann</h2>
+
+  <p class="reveal">
+    <strong>Die Landesregierung kündigt nicht allein.</strong> Seit der Verfassungsänderung im Mai verlangt
+    Artikel 69 Absatz 2 der Landesverfassung einen Landtagsbeschluss. Nach dem Verfassungsblog genügt die einfache
+    Mehrheit. AfD (39 Sitze) und BSW (5) kämen zusammen auf 44 von 83. Das BSW fordert in seinem Wahlprogramm
+    keine Kündigung und hält einen Ausstieg vor Weihnachten laut Verfassungsblog für überstürzt. Ob es zustimmt,
+    ist offen.
+  </p>
+
+  <p class="reveal">
+    <strong>Die Frist ist die Hürde.</strong> Die Landesregierung muss den Landtag nach dem Landtagsinformationsgesetz
+    mindestens vier Wochen vor einer Kündigung schriftlich unterrichten. Der Autor Robert Böttner hält deshalb eine
+    Kündigung noch 2026 für nicht mehr erreichbar und eine Verkürzung der Frist für nicht gerechtfertigt. Das ist
+    eine Rechtsmeinung, keine Entscheidung. Die Opposition könnte laut Böttner ein Organstreitverfahren und eine
+    einstweilige Anordnung beantragen. Sein Fazit: Ein späterer Ausstieg lässt sich nicht verhindern, aber verzögern.
+  </p>
+
+  <p class="reveal">
+    <strong>Die Termine hängen am Vertrag.</strong> Der Medienstaatsvertrag lässt Kündigungen zum Jahresende mit
+    einer Frist von einem Jahr zu (§ 116 MStV). Für den Austritt nennen die Quellen unterschiedliche Daten:
+    Ende 2027 beim Verfassungsblog, Ende 2028 bei Correctiv. Beim MDR-Staatsvertrag gilt eine Frist von zwei Jahren,
+    ein Austritt wäre Ende 2028 möglich. Welches Datum gilt, klärt ein Blick in § 116 MStV und am Ende die Rechtsprechung.
+  </p>
+
+  <p class="reveal">
+    <strong>Ein Austritt trifft zuerst das Land selbst.</strong> Die Verträge gelten zwischen den übrigen Ländern weiter.
+    Der MDR würde zur Zwei-Länder-Anstalt, regionale Angebote wie „Sachsen-Anhalt heute“ würden wegfallen.
+    Sachsen-Anhalt müsste eine eigene Rundfunkordnung aufbauen, so die Staatsrechtlerin Starski.
+  </p>
+
+  <p class="reveal">
+    <strong>Beim Beitrag streiten die Juristen.</strong> Starski geht davon aus, dass Sachsen-Anhalt nach einem
+    Austritt keinen Beitrag mehr erheben würde. Medienrechtler Dieter Dörr hält das für ausgeschlossen: Das
+    Bundesverfassungsgericht habe 2021 die Beitragserhöhung per Vollstreckungsanordnung in Kraft gesetzt, und
+    aus der Rundfunkfreiheit folge ein Anspruch auf funktionsgerechte Finanzierung. ZDFheute weist darauf hin,
+    dass die Zwischenregelung aus Karlsruhe nicht kündbar ist. Bis zu einer Klärung zahlen die Haushalte
+    in Sachsen-Anhalt weiter 18,36 Euro.
+  </p>
+
+  <h3 class="reveal">Beide Seiten mit ihrem sachlichen Kern</h3>
+
+  <p class="reveal">
+    <strong>Was für den Ausstieg spricht:</strong> Die Kündigung stand im Wahlprogramm der stärksten Fraktion
+    und war Wahlkampfthema. Ein Land darf Staatsverträge kündigen, die Verträge sehen das ausdrücklich vor.
+    Die Beitragshöhe folgt dem Vorschlag der Kommission KEF, Abweichungen sind nach der Rechtsprechung des
+    Bundesverfassungsgerichts nur einvernehmlich durch alle 16 Länder möglich. Wer die bisherigen Reformen für
+    unzureichend hält, wie es die Stellungnahme des Medienausschusses tut, hat als einzelnes Land kaum andere
+    Hebel als Ablehnung oder Kündigung.
+  </p>
+
+  <p class="reveal">
+    <strong>Was dagegen spricht:</strong> Die Rundfunkfreiheit schützt nach Dörr auch die Finanzierung. Ein Austritt
+    ohne Ersatz ließe laut ZDFheute ein Regelungsvakuum entstehen, das verfassungsrechtlich problematisch wäre.
+    Reporter ohne Grenzen sieht in den Ankündigungen eine Gefahr für die Medienfreiheit, der Journalisten-Verband
+    weist Siegmunds Vorwürfe an den Rundfunk zurück. Praktisch gilt nach Darstellung des MDR: Regionale Angebote
+    würden wegfallen, der Beitrag müsste weiter gezahlt werden.
+  </p>
+
+  <h2 class="reveal">Wie es weitergehen kann</h2>
+
+  <p class="reveal">
+    <strong>Weg 1: Kündigung per Landtagsbeschluss.</strong> Möglicher Termin ist die Sitzung ab 15. Dezember.
+    Entscheidend sind das BSW und die Frage, ob die Vierwochenfrist trägt. Scheitert es 2026, verschiebt sich
+    der Austritt laut Verfassungsblog auf Ende 2029.
+  </p>
+
+  <p class="reveal">
+    <strong>Weg 2: Die anderen Länder umgehen die Blockade.</strong> Am 10. Dezember beraten die Regierungschefs über
+    15 statt 16 nötige Zustimmungen. Der Digitale Medienstaatsvertrag könnte dann ohne Sachsen-Anhalt in Kraft treten.
+    Wie sich das praktisch auswirkt, ist offen.
+  </p>
+
+  <p class="reveal">
+    <strong>Weg 3: Karlsruhe und die Landesverfassungsgerichte.</strong> Für das erste Quartal 2027 wird eine weitere
+    Entscheidung des Bundesverfassungsgerichts zur Rundfunkfinanzierung erwartet. In Magdeburg könnte die
+    Opposition die Frist vor das Landesverfassungsgericht bringen.
+  </p>
+
+  <div class="nicht-box reveal">
+    <div class="nb-title">Was wir ausdrücklich nicht behaupten</div>
+    <ul>
+      <li>Dass der Rundfunkbeitrag in Sachsen-Anhalt 2027 entfällt. Nach heutigem Stand bleibt er bei 18,36 Euro.</li>
+      <li>Dass eine Kündigung 2026 rechtlich gelingt oder scheitert. Das entscheiden Landtag und Gerichte.</li>
+      <li>Dass das BSW der Kündigung zustimmt oder nicht.</li>
+      <li>Dass zehn Milliarden Euro zu viel oder zu wenig sind.</li>
+      <li>Dass Siegmund die GEZ abgeschafft hat. Das ist falsch (Correctiv).</li>
+      <li>Dass der öffentlich-rechtliche Rundfunk keiner Reform bedarf oder dass jede Kritik an ihm erst durch diese Wahl berechtigt wurde.</li>
+    </ul>
+  </div>
+
+  <h2 class="reveal">Drei Prüffragen</h2>
+
+  <p class="reveal">
+    <strong>Wer entscheidet?</strong> Die Rundfunkfinanzierung ist ein Verbund von 16 Ländern. Ob man das
+    Einstimmigkeitsprinzip lockert, verändert das Gewicht einzelner Landtage. Das sollte man als Strukturfrage
+    benennen, unabhängig davon, wer gerade blockiert.
+  </p>
+
+  <p class="reveal">
+    <strong>Was kommt danach?</strong> Siegmund spricht von einem „Grundfunk ohne Zwangsabgabe“. Eine ausgearbeitete
+    Rechtsgrundlage und Finanzierung haben wir in den vorliegenden Quellen nicht gefunden. Wer kündigt, muss
+    sagen, was an die Stelle tritt.
+  </p>
+
+  <p class="reveal">
+    <strong>Gilt der Maßstab in beide Richtungen?</strong> Stell dir vor, ein anderes Land kündigt unter anderer
+    Regierung, weil ihm das Programm zu einseitig erscheint. Tausche die Parteinamen aus und urteile dann.
+  </p>
+
+  <p class="reveal">
+    Was wir behaupten: Die Zahl von zehn Milliarden ist je nach Zählweise belegt, ein Rekord beim Beitrag ist
+    sie nicht. Ein Land kann kündigen, aber nicht allein und nicht schnell. Wie es weitergeht, entscheiden in den
+    nächsten Wochen der Landtag, die Regierungschefs und am Ende die Gerichte.
+  </p>
+
+  <div class="quellen reveal">
+    <h2>Quellen &amp; Belege</h2>
+    <ol>
+      <li><strong>Tier 1</strong> · Medienstaatsvertrag, § 116 Kündigung — <a href="https://www.gesetze-bayern.de/Content/Pdf/MStV-116?all=False" target="_blank" rel="noopener">gesetze-bayern.de</a></li>
+      <li><strong>Tier 1</strong> · Medienstaatsvertrag, § 26 Auftrag — <a href="https://www.gesetze-bayern.de/Content/Document/MStV-26" target="_blank" rel="noopener">gesetze-bayern.de</a></li>
+      <li><strong>Tier 2</strong> · Verfassungsblog, „Später Sendeschluss“, Robert Böttner, 4.12.2026 — <a href="https://verfassungsblog.de/spater-sendeschluss/" target="_blank" rel="noopener">verfassungsblog.de</a></li>
+      <li><strong>Tier 2</strong> · Verfassungsblog, „Rote und grüne Linien der Medienpolitik“, 15.9.2026 — <a href="https://verfassungsblog.de/verfassungsrecht-medien-staatsvertrag-kundigen-recht/" target="_blank" rel="noopener">verfassungsblog.de</a></li>
+      <li><strong>Tier 2</strong> · Correctiv, Faktencheck Rundfunkbeitrag in Sachsen-Anhalt, 30.11.2026 — <a href="https://correctiv.org/faktencheck/2026/11/30/rundfunkbeitrag-in-sachsen-anhalt-was-die-stellungnahme-von-bsw-und-afd-bedeutet/" target="_blank" rel="noopener">correctiv.org</a></li>
+      <li><strong>Tier 2</strong> · ZDFheute, Staatsverträge: Wie könnte die AfD die Medienwelt verändern?, 27.8.2026 — <a href="https://www.zdfheute.de/politik/deutschland/medien-staatsvertrag-rechtliche-vorgaben-sachsen-anhalt-mdr-100.html" target="_blank" rel="noopener">zdfheute.de</a></li>
+      <li><strong>Tier 2</strong> · beck-aktuell, Gutachten Starski zu einem Ausstieg aus dem öffentlichen Rundfunk, 10.9.2026 — <a href="https://www.beck-aktuell.de/heute-im-recht/rechtspolitik-gesetzgebung/rundfunk-staatsvertrag-ausstieg-afd-regierung-verfassung-2026-09-10" target="_blank" rel="noopener">beck-aktuell.de</a></li>
+      <li><strong>Tier 2</strong> · turi2, AfD und BSW stoppen den Digitale-Medien-Staatsvertrag, 16.11.2026 — <a href="https://www.turi2.de/aktuell/afd-und-bsw-stoppen-den-digitale-medien-staatsvertrag-mit-verweis-auf-ard-und-zdf/" target="_blank" rel="noopener">turi2.de</a></li>
+      <li><strong>Tier 2</strong> · turi2, BSW und Kündigung der Staatsverträge — <a href="https://www.turi2.de/?p=4130015" target="_blank" rel="noopener">turi2.de</a></li>
+      <li><strong>Tier 2</strong> · epd über digitalfernsehen.de, Gesamteinnahmen von ARD, ZDF und Deutschlandradio 2025, 7.12.2026 — <a href="https://www.digitalfernsehen.de/news/medien-news/maerkte/ard-zdf-und-deutschlandradio-2025-160-millionen-euro-mehr-einnahmen-als-im-vorjahr-1192755/" target="_blank" rel="noopener">digitalfernsehen.de</a></li>
+      <li><strong>Tier 2</strong> · Telepolis, Rundfunkbeitrag: Rekordeinnahmen und die Frage nach dem Gegenwert, 7.1.2026 — <a href="https://www.telepolis.de/article/Rundfunkbeitrag-Rekordeinnahmen-und-die-Frage-nach-dem-Gegenwert-11132999.html" target="_blank" rel="noopener">telepolis.de</a></li>
+      <li><strong>Tier 2</strong> · PC-Welt zum Jahresbericht 2025 des Beitragsservice (8,72 Milliarden Euro) — <a href="https://www.pcwelt.de/?p=3180826" target="_blank" rel="noopener">pcwelt.de</a></li>
+      <li><strong>Tier 2</strong> · Berliner Zeitung, Rundfunkbeitrag 2023 (9,02 Milliarden Euro) — <a href="https://www.berliner-zeitung.de/article/2228450" target="_blank" rel="noopener">berliner-zeitung.de</a></li>
+      <li><strong>Tier 2</strong> · Berliner Kurier, Folgen einer Kündigung des MDR-Staatsvertrags — <a href="https://www.berliner-kurier.de/panorama/afd-mdr-staatsvertrag-rundfunk-li.10323372" target="_blank" rel="noopener">berliner-kurier.de</a></li>
+      <li><strong>Tier 2</strong> · web.de, Folgen einer AfD-Regierung für den MDR (100-Tage-Programm) — <a href="https://web.de/magazine/politik/folgen-afd-regierung-mdr-42510958" target="_blank" rel="noopener">web.de</a></li>
+      <li><strong>Tier 2</strong> · dpa über news.de, Siegmund bekräftigt Rundfunk-Pläne — <a href="https://www.news.de/politik/859964573/nach-afd-wahlsieg-siegmund-bekraeftigt-rundfunk-plaene-landtagswahl-news-der-dpa-aktuell-zu-wahl-landtag-und-medien/1/" target="_blank" rel="noopener">news.de</a></li>
+      <li><strong>Tier 2</strong> · epd über evangelisch.de, Siegmund dankt Journalisten für AfD-Sieg, 7.9.2026 — <a href="https://www.evangelisch.de/inhalte/258911/07-09-2026/siegmund-dankt-journalisten-fur-afd-sieg" target="_blank" rel="noopener">evangelisch.de</a></li>
+      <li><strong>Tier 2</strong> · epd über evangelisch.de, Journalisten verteidigen MDR gegen Siegmund, 7.9.2026 — <a href="https://www.evangelisch.de/inhalte/258875/07-09-2026/journalisten-verteidigen-mdr-gegen-siegmund" target="_blank" rel="noopener">evangelisch.de</a></li>
+      <li><strong>Tier 2</strong> · Berliner Zeitung, Sitzverteilung im Landtag von Sachsen-Anhalt — <a href="https://www.berliner-zeitung.de/article/10442948" target="_blank" rel="noopener">berliner-zeitung.de</a></li>
+      <li><strong>Tier 2</strong> · ZDFheute, Siegmund im zweiten Wahlgang gewählt (44 von 83) — <a href="https://www.zdfheute.de/politik/deutschland/sachsen-anhalt-wahl-ministerpraesident-siegmund-afd-100.html" target="_blank" rel="noopener">zdfheute.de</a></li>
+      <li><strong>Tier 2</strong> · Der Freitag, Siegmund, BSW und die Landtagssitzung 15. bis 17. Dezember — <a href="https://www.freitag.de/autoren/sebastian-friedrich/bluff-bsw-oder-cdu-was-steckt-hinter-siegmunds-ankuendigung" target="_blank" rel="noopener">freitag.de</a></li>
+      <li><strong>Tier 3, nur Positionsabbildung</strong> · Apollo News, Wahltermin vorgezogen und 15-Länder-Regel — <a href="https://apollo-news.net/um-oerr-vertraege-rechtzeitig-zu-kuendigen-siegmund-macht-druck-fuer-wahl-am-8-dezember/" target="_blank" rel="noopener">apollo-news.net</a> · <a href="https://apollo-news.net/so-soll-der-medienstaatsvertrag-auch-sachsen-anhalt-aufgezwungen-werden/" target="_blank" rel="noopener">apollo-news.net</a></li>
+    </ol>
+  </div>
+
+</main>
+
+<footer>
+  rundfunkkritik.de · Strukturelle Medienanalyse · Juristisch belastbar · Empirisch belegbar<br>
+  Manfred Seeböck c/o POSTFLEX PFX-345-697, Emsdettener Straße 10, 48268 Greven
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+
+<footer style="text-align:center;padding:32px 16px;margin-top:48px;border-top:1px solid #d4c9b0;font-family:Georgia,'Crimson Pro',serif;font-size:14px;color:#6b6b6b">
+  <a href="/themen.html" style="color:inherit;text-decoration:none">Themen</a> &middot; <a href="/impressum.html" style="color:#6b6b6b;text-decoration:none">Impressum</a> &middot; <a href="/datenschutz.html" style="color:#6b6b6b;text-decoration:none">Datenschutz</a> &middot; <span class="e-mail" data-n="tkatnok" data-d="ed.kitirkknufdnur" data-t="Kontakt" style="color:#6b6b6b;text-decoration:none"><noscript>kontakt (at) rundfunkkritik.de</noscript></span>
+</footer>
+  <script src="/mail.js" defer></script>
+<script>
+  (function () {
+    var box = document.getElementById('kz'), bar = document.getElementById('kzp');
+    if (!box) return;
+    var items = box.querySelectorAll('.kz-item');
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.15 });
+    items.forEach(function (el) { io.observe(el); });
+    function upd() {
+      var r = box.getBoundingClientRect(), h = window.innerHeight;
+      var p = Math.min(Math.max((h * 0.6 - r.top) / r.height, 0), 1);
+      bar.style.height = (p * 100) + '%';
+    }
+    window.addEventListener('scroll', upd, { passive: true });
+    window.addEventListener('resize', upd);
+    upd();
+  })();
+</script>
+</body>
+</html>
