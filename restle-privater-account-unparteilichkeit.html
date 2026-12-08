@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<link rel="stylesheet" href="/fonts.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wie privat ist ein ÖRR-Account? Restle, X und die Wahl in Magdeburg | rundfunkkritik.de</title>
+<meta name="description" content="Nach der Wahl Siegmunds benennt ein WDR-Journalist auf X Schuldige, obwohl die Wahl geheim war. Was das Gesetz verlangt, was der WDR für private Accounts regelt und was offen bleibt.">
+<style>
+  :root {
+    --navy: #1a2744;
+    --pergament: #f5f0e8;
+    --rot: #c0392b;
+    --gold: #c9a84c;
+    --ocean: #1a5276;
+    --text-dark: #1c1c1c;
+    --text-mid: #3a3a3a;
+    --text-light: #6b6b6b;
+    --border: #d4c9b0;
+    --bg-warm: #faf7f2;
+    --warn-bg: #fdf6ec;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { font-size: 18px; scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg-warm);
+    color: var(--text-dark);
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-weight: 300;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── HEADER ─── */
+  .site-header {
+    background: var(--navy);
+    padding: 0.75rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .site-header a {
+    color: var(--pergament);
+    text-decoration: none;
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    letter-spacing: 0.04em;
+    opacity: 0.85;
+  }
+  .site-header a:hover { opacity: 1; }
+  .site-header span { color: var(--gold); opacity: 0.5; }
+
+  /* ─── HERO ─── */
+  .article-hero {
+    background: var(--navy);
+    padding: 4rem 2rem 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .article-hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 40px,
+      rgba(201,168,76,0.04) 40px,
+      rgba(201,168,76,0.04) 41px
+    );
+  }
+  .hero-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .rubrik {
+    display: inline-block;
+    background: var(--rot);
+    color: white;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+  .article-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 900;
+    color: var(--pergament);
+    line-height: 1.15;
+    margin-bottom: 1.25rem;
+    letter-spacing: -0.01em;
+  }
+  .article-hero h1 em {
+    color: var(--gold);
+    font-style: italic;
+  }
+  .article-hero .deck {
+    font-family: 'Crimson Pro', serif;
+    font-size: 1.2rem;
+    color: rgba(245,240,232,0.78);
+    font-weight: 300;
+    line-height: 1.6;
+    max-width: 700px;
+    margin-bottom: 2rem;
+  }
+  .meta-bar {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    color: rgba(245,240,232,0.45);
+    text-transform: uppercase;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(201,168,76,0.25);
+  }
+  .meta-bar strong { color: var(--gold); }
+
+  /* ─── MAIN LAYOUT ─── */
+  .article-wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 3.5rem 2rem 5rem;
+  }
+
+  /* ─── DISCLAIMER BOX ─── */
+  .disclaimer {
+    background: var(--warn-bg);
+    border-left: 4px solid var(--gold);
+    padding: 1.4rem 1.75rem;
+    margin-bottom: 3rem;
+    font-size: 0.92rem;
+    color: var(--text-mid);
+    line-height: 1.65;
+  }
+  .disclaimer strong {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  /* ─── TYPOGRAPHY ─── */
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin: 3rem 0 1rem;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+  h2::before {
+    content: '§ ';
+    color: var(--gold);
+    font-style: italic;
+  }
+  h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--ocean);
+    margin: 2rem 0 0.75rem;
+    font-style: italic;
+  }
+
+  p {
+    margin-bottom: 1.3rem;
+    font-size: 1rem;
+    color: var(--text-dark);
+  }
+
+  a { color: var(--ocean); text-decoration: underline; text-underline-offset: 3px; }
+  a:hover { color: var(--rot); }
+
+  strong { font-weight: 600; color: var(--text-dark); }
+
+  /* ─── FAKTENTABELLE ─── */
+  .timeline {
+    margin: 2.5rem 0;
+    border: 1px solid var(--border);
+    background: white;
+  }
+  .timeline-header {
+    background: var(--navy);
+    padding: 0.75rem 1.25rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    border-bottom: 1px solid var(--border);
+  }
+  .timeline-item:last-child { border-bottom: none; }
+  .timeline-date {
+    background: var(--pergament);
+    padding: 0.85rem 1rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--navy);
+    font-weight: 500;
+    display: flex;
+    align-items: flex-start;
+    border-right: 1px solid var(--border);
+    line-height: 1.4;
+  }
+  .timeline-text {
+    padding: 0.85rem 1.25rem;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: var(--text-mid);
+  }
+  .timeline-text strong { color: var(--navy); }
+
+  /* ─── FINANZ-KASTEN ─── */
+  .finanz-box {
+    background: var(--navy);
+    color: var(--pergament);
+    padding: 2rem 2rem;
+    margin: 2.5rem 0;
+  }
+  .finanz-box .fb-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.25rem;
+  }
+  .finanz-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    font-size: 0.92rem;
+    gap: 1rem;
+  }
+  .finanz-row:last-child { border-bottom: none; }
+  .finanz-row .label { color: rgba(245,240,232,0.7); flex: 1; }
+  .finanz-row .value { color: var(--gold); font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; white-space: nowrap; }
+  .finanz-row .value.red { color: #e67e73; }
+
+  /* ─── NAMEN-KASTEN ─── */
+  .namen-kasten {
+    background: var(--pergament);
+    border: 1px solid var(--border);
+    padding: 1.5rem 1.75rem;
+    margin: 2.5rem 0;
+  }
+  .namen-kasten .nk-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    margin-bottom: 1rem;
+  }
+  .namen-entry {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.4rem 2rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.92rem;
+    align-items: baseline;
+  }
+  .namen-entry:last-child { border-bottom: none; }
+  .namen-entry .original { font-weight: 600; color: var(--navy); }
+  .namen-entry .uebersetzung { color: var(--text-mid); font-style: italic; }
+  .namen-entry .anmerkung {
+    grid-column: 1 / -1;
+    font-size: 0.82rem;
+    color: var(--text-light);
+    margin-top: 0.1rem;
+  }
+
+  /* ─── NICHT-BEHAUPTUNG ─── */
+  .nicht-box {
+    background: #f0f4f8;
+    border-left: 4px solid var(--rot);
+    padding: 1.5rem 1.75rem;
+    margin: 3rem 0;
+  }
+  .nicht-box .nb-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--rot);
+    margin-bottom: 0.85rem;
+  }
+  .nicht-box ul {
+    list-style: none;
+    padding: 0;
+  }
+  .nicht-box ul li {
+    font-size: 0.92rem;
+    color: var(--text-mid);
+    padding: 0.3rem 0;
+    padding-left: 1.25rem;
+    position: relative;
+    line-height: 1.55;
+  }
+  .nicht-box ul li::before {
+    content: '✗';
+    position: absolute;
+    left: 0;
+    color: var(--rot);
+    font-size: 0.75rem;
+    top: 0.4rem;
+  }
+
+  /* ─── QUELLENVERZEICHNIS ─── */
+  .quellen {
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 2px solid var(--border);
+  }
+  .quellen h2 { font-size: 1.2rem; }
+  .quellen ol {
+    padding-left: 1.4rem;
+    margin-top: 1rem;
+  }
+  .quellen ol li {
+    font-size: 0.82rem;
+    color: var(--text-light);
+    margin-bottom: 0.5rem;
+    line-height: 1.5;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .quellen ol li a {
+    color: var(--ocean);
+    word-break: break-all;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--navy);
+    padding: 2rem;
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    color: rgba(245,240,232,0.35);
+    text-transform: uppercase;
+  }
+
+  /* ─── REVEAL ANIMATION ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ─── PULL QUOTE ─── */
+  blockquote {
+    margin: 2.5rem 0;
+    padding: 1.5rem 2rem;
+    border-left: 3px solid var(--gold);
+    background: rgba(201,168,76,0.06);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-style: italic;
+    color: var(--navy);
+    line-height: 1.55;
+  }
+  blockquote cite {
+    display: block;
+    margin-top: 0.75rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    font-style: normal;
+  }
+
+  @media (max-width: 600px) {
+    .timeline-item { grid-template-columns: 1fr; }
+    .timeline-date { border-right: none; border-bottom: 1px solid var(--border); }
+    .namen-entry { grid-template-columns: 1fr; }
+    .artikel-hero h1 { font-size: 1.8rem; }
+  }
+</style>
+<meta property="og:image" content="https://www.rundfunkkritik.de/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+
+<header class="site-header">
+  <a href="index.html">rundfunkkritik.de</a>
+  <span>›</span>
+  <a href="index.html#mechanismen">Strukturanalyse</a>
+</header>
+
+<div class="article-hero">
+  <div class="hero-inner">
+    <div class="rubrik">Strukturanalyse · Unparteilichkeit</div>
+    <h1>Wie <em>privat</em> ist ein<br>ÖRR-Account?</h1>
+    <p class="deck">
+      Nach der Wahl Siegmunds benennt ein WDR-Journalist auf X Schuldige, obwohl niemand weiß,
+      wer wie gestimmt hat. Was das Gesetz verlangt, was der WDR für private Accounts regelt
+      und was offen bleibt.
+    </p>
+    <div class="meta-bar">
+      <div><strong>Veröffentlicht:</strong> 8. Dezember 2026</div>
+      <div><strong>Kategorie:</strong> Unparteilichkeit · Social Media · WDR</div>
+      <div><strong>Beleglage:</strong> Medienstaatsvertrag, Presseberichte, X-Beiträge</div>
+    </div>
+  </div>
+</div>
+
+<main class="article-wrap">
+
+  <div class="disclaimer reveal">
+    <strong>Redaktioneller Hinweis</strong>
+    Dieser Artikel nutzt einen X-Beitrag des WDR-Journalisten Georg Restle als dokumentiertes Fallbeispiel
+    für eine Strukturfrage. Er bewertet weder seine Person noch seine Gesinnung noch seine Arbeit insgesamt.
+    Der Beitrag liegt uns nur als Zitat im Beitrag eines anderen Nutzers vor und ist dort am Ende abgeschnitten.
+    Zitiert wird deshalb nur, was zu sehen ist.
+  </div>
+
+  <h2 class="reveal">Der Anlass</h2>
+
+  <p class="reveal">
+    Am 8. Dezember 2026 wählt der Landtag von Sachsen-Anhalt Ulrich Siegmund (AfD) im zweiten Wahlgang
+    mit <strong>44 von 83 Stimmen</strong> zum Ministerpräsidenten. Die Wahl ist nach Artikel 65 der Landesverfassung
+    geheim. Die AfD-Fraktion hat 39 Abgeordnete, mindestens fünf Stimmen kamen also von außerhalb.
+    Wer sie abgab, weiß niemand.
+  </p>
+
+  <div class="finanz-box reveal">
+    <div class="fb-title">Magdeburg, 8. Dezember 2026: Was belegt ist und was nicht</div>
+    <div class="finanz-row">
+      <span class="label">Stimmen für Siegmund im zweiten Wahlgang</span>
+      <span class="value">44 von 83</span>
+    </div>
+    <div class="finanz-row">
+      <span class="label">Abgeordnete der AfD-Fraktion</span>
+      <span class="value">39</span>
+    </div>
+    <div class="finanz-row">
+      <span class="label">Stimmen von außerhalb der AfD-Fraktion (mindestens)</span>
+      <span class="value">5</span>
+    </div>
+    <div class="finanz-row">
+      <span class="label">Abgeordnete des BSW (hatte Enthaltung angekündigt)</span>
+      <span class="value">5</span>
+    </div>
+    <div class="finanz-row">
+      <span class="label">Wer wie gestimmt hat</span>
+      <span class="value red">nicht belegbar</span>
+    </div>
+  </div>
+
+  <p class="reveal">
+    Am Nachmittag schreibt <strong>Georg Restle</strong> auf X, offensichtlich seien es wieder
+    „Steigbügelhalter einer konservativen Partei“, die Faschisten an die Macht hievten. Er erklärt dabei
+    das „Nie wieder“ für Geschichte. Restle leitete von 2012 bis 2026 das WDR-Magazin <em>Monitor</em>
+    und führt seit Mai das ARD-Studio Nairobi.
+  </p>
+
+  <p class="reveal">
+    Ein anderer Nutzer, Zeev Rosenberg, antwortet: Die Wahl sei geheim, man wisse nicht, wer wie gewählt habe,
+    und doch stehe der Schuldige fest. Das sei keine Analyse, sondern Gesinnung. Das ist eine Gegenposition
+    aus dem Netz, kein Beleg. Sie zeigt aber, wo die Strukturfrage sitzt.
+  </p>
+
+  <h2 class="reveal">Was das Gesetz verlangt</h2>
+
+  <p class="reveal">
+    Der Medienstaatsvertrag sagt in § 26 Absatz 2, die öffentlich-rechtlichen Anstalten sollen die Grundsätze
+    der <strong>Objektivität und Unparteilichkeit</strong> achten und in ihren Angeboten eine möglichst breite
+    Themen- und Meinungsvielfalt ausgewogen darstellen. Adressiert sind die <em>Angebote</em> der Anstalten.
+    Ob der Maßstab auch für die privaten Accounts ihrer Mitarbeitenden gilt, steht dort nicht ausdrücklich.
+  </p>
+
+  <p class="reveal">
+    Juristen sehen das nach Befragung durch Legal Tribune Online so: Journalisten im öffentlich-rechtlichen
+    Rundfunk müssen dazu beitragen, den gesetzlichen Auftrag unparteilich und politisch neutral zu erfüllen.
+    Zugleich schützt Artikel 5 Grundgesetz ihre Meinungsfreiheit, und der WDR ist als Anstalt des öffentlichen
+    Rechts unmittelbar daran gebunden. Beides muss im Einzelfall abgewogen werden.
+  </p>
+
+  <h2 class="reveal">Was der WDR für private Accounts regelt</h2>
+
+  <div class="timeline reveal">
+    <div class="timeline-header">Regeln und Fälle im Überblick</div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">Februar 2022</div>
+      <div class="timeline-text">
+        Ein <strong>Entwurf einer Social-Media-Dienstanweisung</strong> wird bekannt. Der WDR will sich vorbehalten,
+        Mitarbeitenden andere Aufgaben zuzuweisen, wenn private Posts den Eindruck von Voreingenommenheit
+        erwecken könnten.
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">2022</div>
+      <div class="timeline-text">
+        Die Pläne für private Accounts sind <strong>vom Tisch</strong>. Beschlossen wird eine Dienstanweisung
+        nur für die offiziellen WDR-Accounts. Für private Accounts gibt es eine Empfehlung.
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">2023</div>
+      <div class="timeline-text">
+        Eine Masterarbeit der Universität Graz vergleicht WDR, BBC, ORF und SRG. Ergebnis laut Interview bei
+        netzpolitik.org: Der WDR hat <strong>keine verbindlichen Regeln</strong> für den privaten Gebrauch von Social Media,
+        nur sehr allgemeine Empfehlungen.
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">August 2026</div>
+      <div class="timeline-text">
+        Ein <strong>X-Beitrag Restles zur Ceuta-Krise</strong> löst eine Beschwerde an die WDR-Programmdirektion aus.
+        Der WDR stellt sich hinter Restles persönliche Integrität und sagt zugleich, es sei falsch gewesen, ein Zitat kommentarlos
+        wiederzugeben. Chefredakteurin Ellen Ehni nennt den Post „problematisch“.
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">8. Dezember 2026</div>
+      <div class="timeline-text">
+        Restles <strong>X-Beitrag zur Wahl in Magdeburg</strong>. Ob und welche Reaktion des WDR folgt,
+        ist uns nicht bekannt.
+      </div>
+    </div>
+  </div>
+
+  <p class="reveal">
+    Die Quellen stammen aus den Jahren 2022 und 2023. Ob der WDR seither neue Regeln beschlossen hat,
+    haben wir nicht geprüft. Nach unserem Stand entscheidet im Einzelfall die Beschwerde, nicht eine feste Regel.
+  </p>
+
+  <h2 class="reveal">Haltung als Programm</h2>
+
+  <p class="reveal">
+    Restle hat nie verborgen, wie er Journalismus versteht. In einem Interview der Otto Brenner Stiftung
+    sagte er zu <em>Monitor</em>: „Haltung ist bei uns erwünscht.“ Zum Abschied von der Sendung sagt er laut turi2
+    im Zeit-Interview, mit seiner klaren Haltung sei er inzwischen wohl in der Minderheit. Kritische Medien wie
+    Apollo News und die Junge Freiheit nennen das Haltungsjournalismus und zitieren ihn mit der Aussage,
+    Neutralität sei zum rechten Kampfbegriff geworden. Das ist Tier-3-Positionsabbildung und kein Beleg
+    für den Wortlaut.
+  </p>
+
+  <h3 class="reveal">Beide Seiten mit ihrem sachlichen Kern</h3>
+
+  <p class="reveal">
+    <strong>Was für Restle spricht:</strong> Er schreibt als Privatperson. Für private Accounts gibt es nach
+    unserem Stand keine verbindliche WDR-Regel. Auch Journalisten haben Meinungsfreiheit, und ein klar
+    gekennzeichneter Kommentar ist etwas anderes als ein Nachrichtenbeitrag. Seit Mai leitet er außerdem
+    kein Politikmagazin mehr.
+  </p>
+
+  <p class="reveal">
+    <strong>Was dagegen spricht:</strong> Unparteilichkeit ist das Vertrauenskapital eines Senders, den alle
+    mit dem Rundfunkbeitrag finanzieren. Viele Zuschauer trennen nicht zwischen dienstlich und privat.
+    Der Beitrag benennt außerdem Schuldige für eine geheime Wahl. Das ist eine Tatsachenbehauptung,
+    die sich nicht belegen lässt.
+  </p>
+
+  <h2 class="reveal">Drei Prüffragen</h2>
+
+  <p class="reveal">
+    <strong>Wo endet „privat“?</strong> Ein Account mit dem Namen eines bekannten Journalisten wirkt in der
+    Öffentlichkeit wie ein Sprachrohr, auch wenn er privat geführt wird. Der WDR wollte das 2022 regeln
+    und hat es wieder gelassen.
+  </p>
+
+  <p class="reveal">
+    <strong>Wer entscheidet?</strong> Heute die Programmdirektion nach einer Beschwerde, wie im Fall Ceuta.
+    Das ist ein Verfahren ohne feste Kriterien und ohne Gewähr, dass gleiche Fälle gleich behandelt werden.
+  </p>
+
+  <p class="reveal">
+    <strong>Gilt der Maßstab in beide Richtungen?</strong> Stell dir einen ÖRR-Journalisten vor, der nach einer
+    anderen Wahl schreibt, offensichtlich seien es die Linken gewesen, ohne dass jemand weiß, wer wie
+    gestimmt hat. Tausche die Parteinamen aus und urteile dann.
+  </p>
+
+  <div class="nicht-box reveal">
+    <div class="nb-title">Was wir ausdrücklich nicht behaupten</div>
+    <ul>
+      <li>Dass Restle gegen eine verbindliche WDR-Regel verstoßen hat. Nach unserem Stand gibt es für private Accounts keine.</li>
+      <li>Dass CDU, BSW oder eine andere Partei Siegmund gewählt oder nicht gewählt hat. Bei einer geheimen Wahl ist das nicht belegbar.</li>
+      <li>Dass Journalisten im öffentlich-rechtlichen Rundfunk keine Meinung haben dürfen.</li>
+      <li>Dass die Kritik an der AfD unberechtigt ist. Das ist nicht Gegenstand dieses Artikels.</li>
+      <li>Dass der WDR insgesamt parteiisch berichtet. Ein Einzelfall belegt keine Struktur.</li>
+    </ul>
+  </div>
+
+  <p class="reveal">
+    Was wir behaupten: Das Gesetz verlangt Unparteilichkeit vom Angebot, für die privaten Accounts seiner
+    Mitarbeitenden hat der WDR nach öffentlich bekanntem Stand nur Empfehlungen. Damit entscheidet im Einzelfall
+    die öffentliche Empörung. Ob die Beitragszahler eine klare Regel verdienen, ist die offene Frage.
+  </p>
+
+  <div class="quellen reveal">
+    <h2>Quellen &amp; Belege</h2>
+    <ol>
+      <li>Medienstaatsvertrag, § 26 Auftrag — <a href="https://www.gesetze-bayern.de/Content/Document/MStV-26" target="_blank" rel="noopener">gesetze-bayern.de/Content/Document/MStV-26</a></li>
+      <li>ZDFheute: Wahl in Sachsen-Anhalt, Siegmund zum Ministerpräsidenten gewählt (44 von 83 Stimmen) — <a href="https://www.zdfheute.de/politik/deutschland/sachsen-anhalt-wahl-ministerpraesident-siegmund-afd-100.html" target="_blank" rel="noopener">zdfheute.de</a></li>
+      <li>t-online: Siegmund scheitert im ersten Wahlgang (41 Stimmen) — <a href="https://www.t-online.de/nachrichten/deutschland/innenpolitik/id_101566338/afd-mann-siegmund-scheitert-im-ersten-wahlgang-als-ministerpraesident.html" target="_blank" rel="noopener">t-online.de</a></li>
+      <li>Heidelberg24: Verfahren der Ministerpräsidentenwahl nach Artikel 65 der Landesverfassung — <a href="https://www.heidelberg24.de/politik-und-wirtschaft/ministerpraesidentenwahl-sachsen-anhalt-siegmunds-weg-zur-macht-zr-94517050.html" target="_blank" rel="noopener">heidelberg24.de</a></li>
+      <li>ZDFheute: Siegmund will sich im Dezember zur Wahl stellen, BSW kündigt Enthaltung an — <a href="https://www.zdfheute.de/politik/deutschland/siegmund-will-ministerpraesident-magdeburg-100.html" target="_blank" rel="noopener">zdfheute.de</a></li>
+      <li>X: Georg Restle, Beitrag zur Wahl in Magdeburg, 8.12.2026, und Antwort von Zeev Rosenberg (@zeevrosenberg), 8.12.2026. Der Beitrag Restles liegt als Zitat im Beitrag Rosenbergs vor und ist dort abgeschnitten.</li>
+      <li>Legal Tribune Online: Dienstanweisung zu sozialen Medien, WDR will private Accounts regulieren — <a href="https://www.lto.de/recht/hintergruende/h/wdr-direktionsrecht-journalisten-neutralitaet-meinungsfreiheit-soziale-medien" target="_blank" rel="noopener">lto.de</a></li>
+      <li>Legal Tribune Online: WDR gibt Empfehlung für private Accounts — <a href="https://www.lto.de/recht/nachrichten/n/wdr-social-media-accounts-dienstanweisung-mitarbeitende" target="_blank" rel="noopener">lto.de</a></li>
+      <li>WBS.LEGAL: Social Media, WDR will private Mitarbeiter-Accounts regulieren — <a href="https://www.wbs.legal/medienrecht/social-media-wdr-will-private-mitarbeiter-accounts-regulieren-59070/" target="_blank" rel="noopener">wbs.legal</a></li>
+      <li>netzpolitik.org: Neues aus dem Fernsehrat (98), Gute Social-Media-Guidelines werden mit Journalistinnen ausgearbeitet, 2023 — <a href="https://netzpolitik.org/2023/neues-aus-dem-fernsehrat-98-gute-social-media-guidelines-werden-mit-journalistinnen-ausgearbeitet/" target="_blank" rel="noopener">netzpolitik.org</a></li>
+      <li>Otto Brenner Stiftung: Interview mit Georg Restle zur Magazin-Studie — <a href="https://www.otto-brenner-stiftung.de/fileadmin/user_data/stiftung/02_Wissenschaftsportal/02_Infoseiten/AH81/AH81_Gaebler_Int_restle.pdf" target="_blank" rel="noopener">otto-brenner-stiftung.de</a></li>
+      <li>turi2: Restle zum Abschied von Monitor, Zeit-Interview — <a href="https://www.turi2.de/?p=4099914" target="_blank" rel="noopener">turi2.de</a></li>
+      <li>Infranken: Georg Restle verlässt ARD-Politmagazin Monitor, 18.03.2026 — <a href="https://www.infranken.de/unterhaltung/tv-streaming/georg-restle-verlaesst-ard-politmagazin-monitor-art-6330871,PRINT" target="_blank" rel="noopener">infranken.de</a></li>
+      <li>Horizont: Kritik an WDR-Journalist Restle wegen Beitrag zur Ceuta-Krise — <a href="https://www.horizont.net/medien/nachrichten/x-post-kritik-an-wdr-journalist-restle-wegen-beitrag-zu-ceuta-krise-235365" target="_blank" rel="noopener">horizont.net</a></li>
+      <li>Jüdische Allgemeine: Causa Georg Restle, WDR-Chefredakteurin Ellen Ehni meldet sich zu Wort — <a href="https://www.juedische-allgemeine.de/kultur/causa-georg-restle-jetzt-meldet-sich-wdr-chefredakteurin-ellen-ehni-zu-wort/" target="_blank" rel="noopener">juedische-allgemeine.de</a></li>
+      <li>Tier 3, nur Positionsabbildung: Apollo News, Monitor-Instagram-Analyse — <a href="https://apollo-news.net/afd-bashing-und-gruenen-liebe-georg-restles-monitor-zeigt-die-politische-befangenheit-des-oerr/" target="_blank" rel="noopener">apollo-news.net</a>; Junge Freiheit — <a href="https://jungefreiheit.de/?p=274516" target="_blank" rel="noopener">jungefreiheit.de</a></li>
+    </ol>
+  </div>
+
+</main>
+
+<footer>
+  rundfunkkritik.de · Strukturelle Medienanalyse · Juristisch belastbar · Empirisch belegbar<br>
+  Manfred Seeböck c/o POSTFLEX PFX-345-697, Emsdettener Straße 10, 48268 Greven
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+
+<footer style="text-align:center;padding:32px 16px;margin-top:48px;border-top:1px solid #d4c9b0;font-family:Georgia,'Crimson Pro',serif;font-size:14px;color:#6b6b6b">
+  <a href="/themen.html" style="color:inherit;text-decoration:none">Themen</a> &middot; <a href="/impressum.html" style="color:#6b6b6b;text-decoration:none">Impressum</a> &middot; <a href="/datenschutz.html" style="color:#6b6b6b;text-decoration:none">Datenschutz</a> &middot; <span class="e-mail" data-n="tkatnok" data-d="ed.kitirkknufdnur" data-t="Kontakt" style="color:#6b6b6b;text-decoration:none"><noscript>kontakt (at) rundfunkkritik.de</noscript></span>
+</footer>
+  <script src="/mail.js" defer></script>
+</body>
+</html>
