@@ -80,6 +80,9 @@ def site_erkennen():
 def pruefe(fn, cfg):
     """Gibt Liste von Problemen zurück (leer = alles gut)."""
     probleme = []
+    if cfg["url"] == "https://www.rundfunkkritik.de":
+        import seo
+        probleme.extend(seo.validate(fn))
     s = lies(fn)
     if "</html>" not in s[-400:]:
         probleme.append("Datei unvollständig (kein </html> am Ende)")
@@ -172,6 +175,9 @@ def main():
         veroeffentliche(fn, cfg)
         print(f"  {GRUEN}✓ fertig{ENDE}")
     if not nur_pruefen and fehler == 0:
+        if cfg["url"] == "https://www.rundfunkkritik.de":
+            import seo
+            seo.run(write=True)
         subprocess.run(["git", "add", "-A"])
         subprocess.run(["git", "commit", "-m",
                         f"Neue Artikel: {', '.join(os.path.basename(a) for a in argv)}"])
