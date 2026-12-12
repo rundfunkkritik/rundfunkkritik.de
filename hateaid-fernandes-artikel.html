@@ -400,6 +400,18 @@
     .namen-entry { grid-template-columns: 1fr; }
     .artikel-hero h1 { font-size: 1.8rem; }
   }
+
+  /* ─── UPDATE 12.12.2026 ─── */
+  .update-box { border: 1px solid var(--border); border-left: 5px solid var(--rot); background: #fff; padding: 1.4rem 1.6rem; margin: 2.5rem 0; }
+  .update-box .update-label { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--rot); margin-bottom: 0.4rem; }
+  .update-box h3 { margin-top: 0; }
+  .update-box ul { margin: 0.5rem 0 0 1.2rem; }
+  .update-box li { margin-bottom: 0.45rem; }
+  .update-box.fair { border-left-color: var(--navy); }
+  .update-box.luecke { border-left-color: var(--gold); background: var(--warn-bg); }
+  .ampel-zeile { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; display: flex; gap: 0.5rem; align-items: baseline; margin: 0.25rem 0; }
+  .ampel-zeile i { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 50%; flex: none; transform: translateY(0.05rem); }
+  .ampel-zeile .g { background: #3a6b45; } .ampel-zeile .y { background: #b8902a; } .ampel-zeile .o { background: #b5532a; }
 </style>
 <meta property="og:image" content="https://www.rundfunkkritik.de/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -622,8 +634,9 @@
     <div class="timeline-item">
       <div class="timeline-date">März 2026</div>
       <div class="timeline-text">
-        <strong>Ermittlungen eingestellt.</strong> Das Verfahren gegen Christian Ulmen
-        wird von den zuständigen Behörden eingestellt. Kritiker verwiesen auf die
+        <strong>Verfahren eingestellt (Stand März 2026).</strong> Ein Verfahren gegen Christian Ulmen
+        wird von den zuständigen Behörden eingestellt. Spätere Entwicklungen, darunter die Prüfung durch die
+        Staatsanwaltschaft Potsdam, stehen im Update vom 12.12.2026 oben. Kritiker verwiesen auf die
         jahrelange Verzögerung: Kenntnis des Sachverhalts 2024, Anzeige erst Ende 2025.
       </div>
     </div>
@@ -634,6 +647,56 @@
     einsetzen. Auffallend ist, wie kampagnenartig Medien, Aktivisten und Politiker reagieren."
     — Tichys Einblick, 23.03.2026
   </blockquote>
+
+  <!-- ─── UPDATE 12.12.2026 ─── -->
+  <div class="update-box reveal" id="update-2026-12">
+    <div class="update-label">Update · Stand 12.12.2026</div>
+    <h3>Gericht äußert erhebliche Zweifel an Fernandes' Schilderung — aber kein Strafurteil</h3>
+    <p>
+      Das Landgericht Berlin II (27. Zivilkammer) hat am 24. November 2026 in einem presserechtlichen
+      Eilverfahren (Az. 27 O 429/26 eV) dem <em>Spiegel</em> untersagt, in zwei Artikeln den Verdacht zu erwecken,
+      Christian Ulmen habe seine damalige Frau im Januar 2023 auf Mallorca körperlich angegriffen und am Verlassen
+      der Wohnung gehindert. Bei Zuwiderhandlung drohen bis zu 250.000 Euro Ordnungsgeld. Laut Berliner Zeitung
+      bewertet die Kammer die eidesstattlichen Versicherungen von Fernandes als „einseitig, unvollständig und
+      teilweise widersprüchlich" und ihr Anzeigeverhalten als „weitgehend erratisch". Dem <em>Spiegel</em> wirft
+      das Gericht vor, die Glaubwürdigkeit nicht gründlich genug geprüft zu haben.
+    </p>
+    <div style="margin:0.8rem 0 0.4rem">
+      <div class="ampel-zeile"><i class="g"></i> Gerichtsentscheidung und Aktenzeichen: Berliner Zeitung (4.12.), Presseerklärung der Kanzlei Ulmen</div>
+      <div class="ampel-zeile"><i class="y"></i> Zitate aus den Gründen: nur über Medien und die Kanzlei Ulmens wiedergegeben, Beschluss selbst nicht eingesehen</div>
+      <div class="ampel-zeile"><i class="o"></i> Was tatsächlich passiert ist: gerichtlich nicht geklärt</div>
+    </div>
+  </div>
+
+  <div class="update-box fair reveal">
+    <h3>Was die Entscheidung bedeutet — und was nicht</h3>
+    <ul>
+      <li>Es ist <strong>kein Strafurteil und kein Freispruch</strong>. Das Gericht prüfte, ob der <em>Spiegel</em> den Verdacht in dieser Form verbreiten durfte, nicht, ob die Vorwürfe wahr sind.</li>
+      <li>Die Entscheidung ist <strong>nicht rechtskräftig</strong>. Der <em>Spiegel</em> hat Berufung eingelegt, über die das Kammergericht Berlin entscheiden wird. Den beanstandeten Artikel hat er vorübergehend vom Netz genommen. Seine übrige Berichterstattung, auch zum Vorwurf der „virtuellen Vergewaltigung", hält er weiter für zulässig (watson).</li>
+      <li>Parallel laufen Ermittlungen. Laut Berliner Zeitung, die sich auf den <em>Spiegel</em> beruft, prüft die Staatsanwaltschaft Potsdam Nachstellung (§ 238 StGB) und hat einen Anfangsverdacht wegen digitaler Gewalt bejaht. Für Ulmen gilt die Unschuldsvermutung.</li>
+      <li>Das Hanseatische OLG Hamburg hatte dem <em>Spiegel</em> bereits am 22. Juni 2026 (Az. 7 W 72/26) untersagt, den Verdacht zu erwecken, Ulmen habe Deepfake-Videos von Fernandes hergestellt oder verbreitet. Fernandes' Kanzlei sieht in dem Beschluss dagegen die Feststellung, Ulmen habe Deepfake-Fotos verschickt (1&amp;1/spot, 29.06.).</li>
+      <li>Ulmens Anwälte (Schertz Bergmann) sprechen von einem „vollen Erfolg" und kündigen eine Hauptsacheklage an. Eine Stellungnahme von Fernandes zum Berliner Beschluss lag bei Redaktionsschluss nicht vor.</li>
+      <li>Collien Fernandes hat den Gesetzentwurf von Justizministerin Hubig selbst öffentlich kritisiert: Die vorgesehene Höchststrafe von zwei Jahren sei „viel zu kurz" (FAZ, laut IT-Fachportal, 6.5.2026). Das ist eine dokumentierte Position und kein Hinweis auf eine abgestimmte Kampagne.</li>
+    </ul>
+  </div>
+
+  <div class="update-box luecke reveal">
+    <h3>Beleglücken</h3>
+    <ul>
+      <li>Die Gründe der Berliner Entscheidung liegen nur in Auszügen aus Medien und aus der Presseerklärung der Kanzlei Ulmen vor, also von der obsiegenden Partei. Der Beschluss selbst wurde nicht eingesehen.</li>
+      <li>Ob das Kammergericht die Entscheidung bestätigt, ist offen.</li>
+      <li>Ergebnisse der Ermittlungen der Staatsanwaltschaft Potsdam und der spanischen Verfahren liegen nicht vor.</li>
+      <li>Für die Aussage, Fernandes habe sich öffentlich zum Beschluss geäußert, wurde keine belastbare Quelle gefunden.</li>
+    </ul>
+    <p style="margin-top:0.8rem;font-size:0.9rem">
+      Quellen zum Update:
+      <a href="https://www.berliner-zeitung.de/article/christian-ulmen-collien-fernandes-gericht-zweifelt-an-glaubwuerdigkeit-10667868" target="_blank" rel="noopener">Berliner Zeitung, 4.12.2026</a> ·
+      <a href="https://www.watson.ch/international/deutschland/419032972-fall-collien-fernandes-christian-ulmen-siegt-vor-gericht-gegen-spiegel" target="_blank" rel="noopener">watson</a> ·
+      <a href="https://blaulichtmyk.de/christian-ulmen-siegt-gegen-den-spiegel-gericht-zweifelt-an-aussagen-von-collien-fernandes/" target="_blank" rel="noopener">blaulichtmyk.de (nach Presseerklärung der Kanzlei Ulmen, Kategorie 3)</a> ·
+      <a href="https://home.1und1.de/magazine/unterhaltung/stars/collien-fernandes-fuerchtet-ulmen-ultras-42443040" target="_blank" rel="noopener">1&amp;1 Magazin, 29.06.2026</a> ·
+      <a href="https://www.it-fachportal.de/69124-fernandes-kritisiert-gesetzentwurf-zu-digitaler-gewalt/" target="_blank" rel="noopener">IT-Fachportal, 6.5.2026</a>
+    </p>
+  </div>
 
   <!-- ─── ABSCHNITT 3 ─── -->
   <h2 class="reveal">Die strukturelle Verflechtung: ZDF, HateAid und das Ministerium</h2>

@@ -33,8 +33,8 @@ h2{font-family:'Playfair Display',serif;font-size:1.45rem;margin:40px 0 12px;pad
 .box.gap{border-left-color:var(--red)}
 .box ul{margin:6px 0 0 18px;padding:0}
 .box li{margin-bottom:6px}
-.ampel{display:flex;flex-wrap:wrap;gap:14px;margin:6px 0 0}
-.ampel div{font-family:'JetBrains Mono',monospace;font-size:12px;display:flex;align-items:center;gap:6px}
+.ampel{display:flex;flex-direction:column;gap:8px;margin:6px 0 0}
+.ampel div{font-family:'JetBrains Mono',monospace;font-size:12px;display:flex;align-items:flex-start;gap:8px}.ampel .dot{flex:none;margin-top:3px}
 .dot{display:inline-block;width:12px;height:12px;border-radius:50%}
 .g{background:var(--green)} .y{background:var(--yellow)} .o{background:var(--orange)}
 ol.ablauf{list-style:none;padding:0;margin:0;border-left:2px solid var(--nav-bg)}
@@ -62,54 +62,70 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding-top:16px;font-fa
 <nav><span>RUNDFUNKKRITIK.DE</span><a href="index.html">← Alle Fälle</a></nav>
 <main>
 
-<span class="badge">ZDF</span><span class="badge">ZDF Magazin Royale</span><span class="badge">Medienanalyse</span><span class="badge">Stand 14.10.2026</span>
+<span class="badge">ZDF</span><span class="badge">ZDF Magazin Royale</span><span class="badge">Medienanalyse</span><span class="badge">Stand 12.12.2026</span>
 <h1>Simson-Szene und Biesenthal-Unfall: Wer berichtet wie?</h1>
 <p class="lead">Die Simson-Szene im ZDF Magazin Royale vom 2. Oktober 2026 wurde erst elf Tage später zum Thema. Diese Analyse vergleicht, wie etablierte und freie Medien berichten, und trennt die Szene sauber vom Unfall bei Biesenthal am 7. Oktober.</p>
 <p class="note">Was in der Szene gezeigt wurde, wie sie gedeutet wird und wie der Fernsehrat mit den Beschwerden umgeht, steht in <a href="boehmermann-simson-szene-zdf-magazin-royale.html">Teil 1: Die Simson-Szene im ZDF Magazin Royale</a>. Hier geht es um die Berichtslage.</p>
-<p class="meta">Quellenlage: dpa-Meldung, regionale und überregionale Medien, freie Medien, Verbandsmitteilung, förmliche Programmbeschwerde</p>
+<p class="meta">Quellenlage: dpa-Meldung, regionale und überregionale Medien, freie Medien, Verbandsmitteilung, förmliche Programmbeschwerde; Angaben zu ZDF-Schreiben aus zweiter Hand (Kat. 3)</p>
 
 <div class="box">
 <h3>Beleg-Ampel</h3>
 <div class="ampel">
+  <div><span class="dot y"></span> Szenenablauf: mehrere etablierte Medien, dpa</div>
+  <div><span class="dot y"></span> Bezug auf Siegmund: von Bild, Focus und Kritikern so gelesen, vom ZDF nicht bestätigt</div>
+  <div><span class="dot y"></span> Beschwerdelage: Angabe des ZDF über dpa</div>
   <div><span class="dot g"></span> Zeitfolge Sendung und Unfall: Polizeiangaben, dpa</div>
-  <div><span class="dot g"></span> Berichte in etablierten Medien: verlinkt und datiert</div>
-  <div><span class="dot y"></span> Reichweite etablierter Medien: nur per Websuche geprüft</div>
-  <div><span class="dot y"></span> Lacher live oder eingespielt: widersprüchlich berichtet</div>
-</div>
+  <div><span class="dot o"></span> Böhmermanns Vorwurf, Alternativmedien streuten Falschmeldungen: seine Aussage laut t-online, nicht belegt</div>
+  <div><span class="dot y"></span> Zurückweisung durch die ZDF-Intendanz: über Apollo News und NIUS berichtet, Schreiben selbst nicht eingesehen</div>
+  <div><span class="dot o"></span> Fernsehrat-Entscheidung: offen, Ausschussberatung laut Apollo News am 25.02.2027</div>
 </div>
 </div>
 
-<h2>Kurz zur Szene</h2>
-<p>In der ersten Sendung der neuen Staffel am 2. Oktober 2026 wird Jan Böhmermann in einem Einspieler als Simson-Fahrer von einem Lastwagen erfasst. Kritiker lesen das als Anspielung auf den AfD-Politiker Ulrich Siegmund, das ZDF verteidigt die Szene als Satire. Details, Zitate und das Beschwerdeverfahren dokumentiert <a href="boehmermann-simson-szene-zdf-magazin-royale.html">Teil 1</a>.</p>
-
-<h2>Zeitverlauf der Berichterstattung</h2>
+<h2>Ablauf</h2>
 <ol class="ablauf">
-<li><span class="d">02.10.2026</span><br>Ausstrahlung der Szene. In den ersten Tagen berichtet kein geprüftes Medium darüber.</li>
-<li><span class="d">07.10.2026</span><br>Bei Biesenthal (Brandenburg) sterben vier Jugendliche bei einem Unfall mit Mopeds. Ein 61-jähriger Autofahrer war beim Überholen frontal in drei Mopeds gefahren (Polizei, dpa).</li>
-<li><span class="d">12.10.2026</span><br>Tichys Einblick veröffentlicht den ersten geprüften Beitrag. Am selben Tag wird eine förmliche Programmbeschwerde auf X bekannt.</li>
-<li><span class="d">13.10.2026</span><br>Elf Tage nach der Ausstrahlung beginnt die breite Debatte (newsroom.de). Bild berichtet um 18:01 Uhr, NIUS folgt.</li>
-<li><span class="d">14.10.2026</span><br>dpa, Tagesspiegel, Stuttgarter Zeitung und Focus online greifen den Fall mit der ZDF-Stellungnahme auf.</li>
+<li><span class="d">02.10.2026</span><br>Ausstrahlung der Szene im „ZDF Magazin Royale“.</li>
+<li><span class="d">07.10.2026</span><br>Bei Biesenthal (Brandenburg) sterben vier Jugendliche bei einem Unfall mit Mopeds. Ein 61-jähriger Autofahrer war beim Überholen frontal in drei Mopeds gefahren (Polizei, dpa). Ein Zusammenhang mit der Sendung besteht nicht.</li>
+<li><span class="d">12.10.2026</span><br>Förmliche Programmbeschwerde an den ZDF-Fernsehrat nach § 25 der ZDF-Satzung (veröffentlicht auf X von Julian Adrat).</li>
+<li><span class="d">13.10.2026</span><br>Elf Tage nach der Ausstrahlung beginnt die breite Debatte (newsroom.de). Bild berichtet um 18:01 Uhr über die „heftige Kritik“. Medienkritiker Peter Welchering spricht von der „Visualisierung einer Gewaltphantasie“ und fordert Konsequenzen beim ZDF.</li>
+<li><span class="d">14.10.2026</span><br>Das ZDF teilt der dpa mit, beim Fernsehrat seien Programmbeschwerden im unteren dreistelligen Bereich eingegangen. Geprüft werde ein Mehrfachbeschwerdeverfahren.</li>
+<li><span class="d">15./16.10.2026</span><br>Böhmermann äußert sich: Laut t-online kritisiert er in einem Instagram-Beitrag eine künstliche, politisch motivierte Aufregung. Laut DER STANDARD reagiert er in der Sendung am Freitagabend ironisch („Keine Sorge, dem Lkw ist nichts passiert“) und merkt an, man sei zwei Wochen zu spät aufgeregt. Beatrix von Storch (AfD) fordert laut Unzensuriert den Rücktritt von ZDF-Intendant Norbert Himmler. Der Freitag kritisiert die Berichterstattung etablierter Medien als unkritisch.</li>
+<li><span class="d">11.11.2026</span><br>ZDF-Intendant Norbert Himmler weist die Beschwerden in einem Schreiben zurück und sieht keinen Verstoß gegen Satzung oder Programmrichtlinien (laut Apollo News).</li>
+<li><span class="d">20.11.2026</span><br>Stand der Beschwerden laut Fernsehrat-Beschwerdebericht, wie ihn Apollo News wiedergibt: 668 Beschwerden zum Simson-Einspieler und 402 zu einer anderen Passage der Sendung. Beide Vorgänge laufen als Mehrfachbeschwerdeverfahren.</li>
+<li><span class="d">03.12.2026</span><br>ZDF-Kommunikationsleiterin Anna-Maria Schuck erklärt laut NIUS, die Szene ziele nicht auf eine bestimmte Person. Sie zeige, wie Böhmermann metaphorisch von der eigenen Sendung „überrollt“ werde. Auf dem Lkw sei ein QR-Code zum Ticketshop der Sendung zu sehen, frühere Szenen, in denen Böhmermann überfahren oder erstochen wurde, seien Slapstick. Die Sendung bleibt unverändert.</li>
+<li><span class="d">25.02.2027</span><br>Geplante Beratung des Programmausschusses Programmdirektion des Fernsehrats (Termin laut Apollo News).</li>
 </ol>
 
 <h2>Berichtslage: Wer berichtet wie?</h2>
-<p>Etablierte Medien stützen sich überwiegend auf die dpa-Meldung und stellen die ZDF-Stellungnahme und die Beschwerdezahl in den Mittelpunkt. Freie Medien setzen andere Schwerpunkte: Gewaltdarstellung, Berufsverband der Lkw-Fahrer und der Zeitpunkt relativ zum Unfall.</p>
-<p class="note">Stand: 14.10.2026, Websuche. „Nicht gefunden“ bedeutet nur, dass die Suche keinen Beitrag ergab, nicht, dass keiner existiert.</p>
+<p class="note">Stand: 12.12.2026, Websuche. „Nicht gefunden“ bedeutet nur, dass die Suche keinen Beitrag ergab, nicht, dass keiner existiert.</p>
 <div class="tablewrap">
 <table>
-<thead><tr><th>Medium</th><th>Einordnung</th><th>Art des Beitrags</th></tr></thead>
+<thead><tr><th>Medium</th><th>Datum</th><th>Art des Beitrags</th></tr></thead>
 <tbody>
 <tr><td class="grp" colspan="3">Etablierte Medien</td></tr>
 <tr><td><a href="https://www.tagesspiegel.de/gesellschaft/medien/dpa-bohmermann-lasst-sich-in-einspieler-auf-simson-moped-uberfahren--sender-verteidigt-szene-16161724.html">Tagesspiegel (dpa)</a></td><td>14.10.</td><td>Meldung mit ZDF-Stellungnahme, Beschwerdezahl, Siegmund-Zitat</td></tr>
 <tr><td><a href="https://www.stuttgarter-zeitung.de/politik/boehmermann-siegmund-simson-programmbeschwerde-79570042.html">Stuttgarter Zeitung</a></td><td>14.10.</td><td>Bericht mit Siegmund-Zitat und ZDF-Position</td></tr>
-<tr><td><a href="https://news.google.com/read/CBMi2gFBVV95cUxNbTNhWVMtV3VsemRxeEpzTFNpekVUTXVsUWNBcTkxQ3hvVkVWZ0xUdk51VkM3OTZqdTl6YzJHbVFjT2hsTWgwT3FPV2VmVHRCQkFRMmRjM1BxZzdzaEIxcjFURkx5eEpkeGM2X3RKTnU2NlQtRzR1MjVHamNNRVh3UVRrVVdzQ3FSemtKRnlTY1lmRjRKOTI0QURZZXpYOVJxay1na0NpMHZTSWNrSVp5UUVnLVdsOUJuMXRzOGcwcmtYUnhYUXRVaGxTdkVzZGVGSms1XzFKRmY5Zw?hl=en-US&gl=US&ceid=US%3Aen">Focus online</a></td><td>14.10.</td><td>Bericht mit Welchering-Zitat und Nutzerreaktionen</td></tr>
-<tr><td>Bild</td><td>13.10., 18:01 Uhr</td><td>Bericht „Heftige Kritik an TV-Satire“; liest die Szene als Anspielung auf Siegmund und nennt sie „nicht zu übersehen“</td></tr>
-<tr><td>Mitteldeutsche Zeitung</td><td>Erstbericht laut dpa</td><td>Siegmund-Interview</td></tr>
-<tr><td>Welt, FAZ, SZ, Spiegel, taz</td><td>nicht gefunden</td><td>in der Recherche kein Beitrag zum Fall</td></tr>
+<tr><td><a href="https://www.focus.de/kultur/stars/jan-boehmermann-als-afd-siegmund-ueberrollt-szene-loest-kritik-aus_03587790-0e89-4395-ab51-35aa934b4bb1.html">Focus online</a></td><td>15.10.</td><td>Bericht mit Welchering-Zitat und Nutzerreaktionen</td></tr>
+<tr><td><a href="https://www.bild.de/politik/inland/jan-boehmermann-laesst-sich-als-afd-siegmund-vom-laster-ueberfahren-6ace1a5932c9e7b96d750126">Bild</a></td><td>13.10., 18:01 Uhr</td><td>Bericht „Heftige Kritik an TV-Satire“; liest die Szene als Anspielung auf Siegmund und nennt sie „nicht zu übersehen“</td></tr>
+<tr><td>Mitteldeutsche Zeitung</td><td>Erstbericht laut dpa</td><td>Siegmund-Interview; Beitrag selbst nicht abgerufen</td></tr>
+<tr><td><a href="https://www.berliner-kurier.de/article/boehmermann-moped-clip-afd-siegmund-tod-10498383">Berliner Kurier</a></td><td>15.10.</td><td>Boulevardbericht „Heftiger Gewalt-Clip“ mit Siegmund-Zitat und Reaktion des Lkw-Verbands</td></tr>
+<tr><td><a href="https://www.t-online.de/unterhaltung/tv/id_101482210/zdf-und-boehmermann-reagieren-auf-beschwerdeflut-wegen-der-simson-szene.html">t-online</a></td><td>15.10., aktualisiert 16.10.</td><td>Bericht über ZDF-Position, Böhmermanns Instagram-Beitrag und Beschwerdelage</td></tr>
+<tr><td><a href="https://www.derstandard.at/story/3000000344657">DER STANDARD (Österreich)</a></td><td>17.10.</td><td>TV-Tagebuch zu Böhmermanns ironischer Reaktion in der Sendung</td></tr>
+<tr><td><a href="https://www.freitag.de/autoren/klaus-raab/jan-boehmermann-simson-skandal-wie-blind-viele-medien-rechte-empoerung-verbreiten">der Freitag (Klaus Raab)</a></td><td>15.10.</td><td>Medienkritischer Kommentar zur Berichterstattung etablierter und freier Medien</td></tr>
+<tr><td><a href="https://www.faz.net/aktuell/feuilleton/medien-und-film/medienpolitik/jan-boehmermann-nuetzt-der-afd-als-simson-fahrer-201316971.html">FAZ</a></td><td>14.10.</td><td>Beitrag „Jan Böhmermann nützt der AfD als Simson-Fahrer“ (Rubrik Medienpolitik); die Anspielung auf Siegmund wird im Anriss als gegeben beschrieben</td></tr>
+<tr><td>Welt</td><td>13.–15.10.</td><td>Mehrere Beiträge: <a href="https://www.welt.de/politik/deutschland/article6acf496b77d7df6c69d6ba0e/anspielung-auf-siegmund-boehmermann-auf-simson-vom-lkw-ueberrollt-zdf-erhaelt-beschwerden-im-dreistelligen-bereich.html">„Anspielung auf Siegmund: Böhmermann auf Simson vom Lkw überrollt – ZDF erhält Beschwerden im dreistelligen Bereich“</a>, im Format „Meine Welt, meine Meinung“ <a href="https://www.welt.de/mediathek/talk/meine-welt-meine-meinung/video6ace5e5da3d42c2e8cd52cf6/zdf-magazin-royale-es-ist-einfach-ein-weiterer-geschmackloser-tiefpunkt-von-jan-boehmermann.html">„ZDF Magazin Royale: Es ist einfach ein weiterer geschmackloser Tiefpunkt von Jan Böhmermann“</a> (13.10.) und „‚Rechtsextremer Lügenquatsch‘ – Jan Böhmermann wehrt sich …“ (15.10.)</td></tr>
+<tr><td><a href="https://www.deutschlandfunk.de/afd-politiker-zeigt-kurt-kroemer-an-beschwerden-ueber-jan-boehmermanns-simson-satire-100.html">Deutschlandfunk</a></td><td>–</td><td>Beitrag zu den Beschwerden über die Simson-Satire; nach der Überschrift zugleich zur Strafanzeige eines AfD-Politikers gegen Kurt Krömer</td></tr>
+<tr><td>Südwest Presse (swp.de)</td><td>14.10.</td><td>Beitrag „Böhmermann lässt Siegmund unter die Räder kommen“; Kritiker sehen Bezug auf Siegmund</td></tr>
+<tr><td>Kölner Stadt-Anzeiger</td><td>laut Freitag berichtet</td><td>Eigener Beitrag nicht abgerufen</td></tr>
+<tr><td>SZ, Spiegel, taz</td><td>nicht gefunden</td><td>in der ausgewerteten Trefferliste kein Beitrag zum Fall</td></tr>
 <tr><td class="grp" colspan="3">Freie und alternative Medien</td></tr>
 <tr><td><a href="https://nius.de/news/boehmermann-siegmund-lkw-zdf">NIUS</a></td><td>13./14.10.</td><td>Beitrag, der die Szene als Tötungsszene bezeichnet; verbindet sie mit dem Brandenburg-Unfall</td></tr>
 <tr><td><a href="https://nius.de/medien/so-verteidigt-das-zdf-boehmermanns-video-ueber-afd-mann-siegmund">NIUS</a></td><td>14.10.</td><td>Bericht über die ZDF-Verteidigung</td></tr>
 <tr><td><a href="https://nius.de/medien/lkw-fahrerverband-verurteilt-boehmermann-video">NIUS</a></td><td>14.10.</td><td>Bericht über die Verbandsmitteilung BLV-pro</td></tr>
 <tr><td><a href="https://www.tichyseinblick.de/daili-es-sentials/boehmermanns-gewaltfantasien/">Tichys Einblick</a></td><td>12.10.</td><td>Beitrag mit Welchering-Zitat; wertet die Szene als Verstoß gegen Staatsverträge</td></tr>
+<tr><td><a href="https://apollo-news.net/jan-bhmermann-lsst-ulrich-siegmund-symbolisch-sterben/">Apollo News</a></td><td>13.10.</td><td>Beitrag, der die Szene als Gewaltfantasie darstellt und sich auf Welchering stützt; ohne ZDF-Stellungnahme</td></tr>
+<tr><td><a href="https://unzensuriert.de/346438-politisches-beben-um-boehmermann-video-beatrix-von-storch-fordert-ruecktritt-des-zdf-intendanten/">Unzensuriert (Österreich)</a></td><td>15.10.</td><td>Bericht über die Rücktrittsforderung von Storchs und die Verbandsposition</td></tr>
+<tr><td><a href="https://nius.de/medien/zdf-beschwerde-antwort-boehmermann-siegmund">NIUS</a></td><td>10.12.</td><td>Bericht über die ZDF-Antwort: kein Bezug auf Siegmund, Szene als „Überrollen“ durch die eigene Sendung</td></tr>
+<tr><td><a href="https://apollo-news.net/boehmermanns-simson-einspieler-beschaeftigt-jetzt-zdf-fernsehrat-ueber-1-000-beschwerden-gegen-sendung/">Apollo News</a></td><td>11.12.</td><td>Bericht über Beschwerdezahlen und Verfahrensstand beim Fernsehrat (Autor Christopher Mang)</td></tr>
 <tr><td class="grp" colspan="3">Fachmedium</td></tr>
 <tr><td><a href="https://www.newsroom.de/news/aktuelle-meldungen/vermischtes-3/boehmermanns-schwalbe-warum-die-aufregung-erst-elf-tage-spaeter-kommt-980226/">newsroom.de</a></td><td>14.10.</td><td>Einordnung von Zeitverlauf, Quellen und Unfall</td></tr>
 </tbody>
@@ -117,11 +133,13 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding-top:16px;font-fa
 </div>
 
 <div class="box fair">
-<h3>Fairness: Was bei der Bewertung der Berichte zu beachten ist</h3>
+<h3>Fairness: Was für die ZDF-Seite spricht</h3>
 <ul>
-<li>Die Berichte stützen sich teils auf dieselbe Quelle (dpa, Siegmund-Interview). Mehrere Beiträge bedeuten daher nicht automatisch mehrere unabhängige Bestätigungen.</li>
-<li>Der Bezug auf Siegmund wird von mehreren Medien so gelesen, das ZDF bestätigt ihn nicht.</li>
-<li>Siegmund und BLV-pro sind Betroffene bzw. Interessenvertreter. Ihre Aussagen sind in den Berichten als solche zu lesen.</li>
+<li>Satire darf überzeichnen, und ein Staffelstart mit einem „Verunfallen“ des Moderators ist laut ZDF ein wiederkehrendes Muster.</li>
+<li>Das Simson-Motiv zieht sich laut Sender durch die gesamte Sendung, nicht nur durch diese Szene.</li>
+<li>Der Bezug auf Siegmund wird von mehreren Medien so gelesen, das ZDF bestätigt ihn aber nicht. Der Freitag nennt eine zweite Lesart der Szene.</li>
+<li>Böhmermann sieht die Aufregung als politisch motiviert und verspätet, laut Standard kam sie etwa zwei Wochen nach der Sendung. Das deckt sich mit dem Zeitverlauf, den newsroom.de beschreibt.</li>
+<li>Die Szene hat nichts mit dem Unfall in Brandenburg zu tun. Die Sendung lief fünf Tage vor dem Unglück, und die Polizei nennt als Ursache ein Überholmanöver eines Autofahrers.</li>
 </ul>
 </div>
 
@@ -129,26 +147,47 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding-top:16px;font-fa
 <h3>Beleglücken</h3>
 <ul>
 <li>Ob die Lacher live aus dem Studio stammen oder eingespielt wurden, ist widersprüchlich berichtet: Die Stuttgarter Zeitung spricht vom Studiopublikum, NIUS und Tichys Einblick von eingespielten Lachern.</li>
-<li>Eine Stellungnahme von Jan Böhmermann selbst zur Szene wurde nicht gefunden.</li>
-<li>Der Ausgang der Prüfung beim Fernsehrat ist offen. Ob ein Mehrfachbeschwerdeverfahren eingeleitet wird, steht noch nicht fest.</li>
-<li>Ob und wie Welt, FAZ, SZ, Spiegel und taz berichten, wurde nur per Websuche geprüft.</li>
+<li>Böhmermanns Reaktion ist nur über Dritte belegt (t-online zum Instagram-Beitrag, DER STANDARD zur Sendung). Der Originalbeitrag wurde nicht geprüft.</li>
+<li>Für Böhmermanns Vorwurf, Alternativmedien hätten Falschmeldungen verbreitet, nennt der t-online-Bericht keine konkreten Beispiele.</li>
+<li>Der Ausgang beim Fernsehrat ist offen. Die Ablehnung durch die Intendanz beendet das Verfahren nicht, der Programmausschuss soll laut Apollo News erst am 25.02.2027 beraten.</li>
+<li>Die Beschwerdezahlen sind nicht einheitlich: Das ZDF sprach Mitte Oktober von einem „unteren dreistelligen Bereich“, der Beschwerdebericht nennt laut Apollo News Stand 20.11. insgesamt über 1.000 Beschwerden (668 zum Simson-Einspieler). Der Bericht selbst wurde nicht eingesehen.</li>
+<li>Die Schreiben der Intendanz (11.11.) und der Kommunikationsabteilung (03.12.) sind nur über NIUS und Apollo News belegt. Eine Bestätigung durch eine zweite Quelle oder das ZDF selbst steht aus.</li>
+<li>Ob SZ, Spiegel und taz berichten, wurde nur per Websuche geprüft. Die Beiträge von FAZ, Welt, Bild, Focus, Südwest Presse und Deutschlandfunk wurden nur nach Titel, Datum und Anriss ausgewertet (Google-Trefferliste vom 12.12.2026), die Seiten selbst waren nicht abrufbar. Der Beitrag des Kölner Stadt-Anzeigers ist nur über den Freitag-Kommentar belegt.</li>
 </ul>
 </div>
 
 <h2>Der Unfall von Biesenthal: Zeitfolge und Ursache</h2>
-<p>In sozialen Netzwerken wurde die Szene mit dem Unfall vom 7. Oktober in Verbindung gebracht, und auch NIUS nennt den Ausstrahlungszeitpunkt in diesem Zusammenhang. Ein sachlicher Zusammenhang besteht nicht: Die Sendung lief fünf Tage vor dem Unfall, und die Polizei beschreibt ein Überholmanöver eines 61-jährigen Autofahrers. An dem Unfall waren keine Lastwagen beteiligt.</p>
-<p>Der Fall zeigt, wie schnell eine Empörungswelle zwei voneinander unabhängige Ereignisse verknüpft. Zeitfolge und Ursache müssen deshalb getrennt belegt werden.</p>
+<p>In sozialen Netzwerken wurde die Szene mit dem Unfall vom 7. Oktober in Verbindung gebracht. Auch NIUS nennt den Zeitpunkt der Ausstrahlung in diesem Zusammenhang. Ein sachlicher Zusammenhang besteht nicht: Die Sendung lief fünf Tage vor dem Unfall, und die Polizei beschreibt ein Überholmanöver eines 61-jährigen Autofahrers. Der Fall zeigt, wie schnell eine Empörungswelle zwei voneinander unabhängige Ereignisse verknüpft, und warum Zeitfolge und Ursache getrennt belegt werden müssen.</p>
+
+<h2>Zweiter Beschwerdestrang: eine andere Szene derselben Folge</h2>
+<p>Die CDU-Bundestagsabgeordnete Caroline Bosbach hat laut Junger Freiheit (22.10.) eine förmliche Programmbeschwerde beim Fernsehrat gegen eine andere Passage derselben Sendung eingereicht. Sie sieht in Böhmermanns Bezeichnung von Jesus als „genderfluider, bineugieriger, halbnackter POC Otter“ eine Herabwürdigung des christlichen Glaubens. Die Beschwerde hat mit der Simson-Szene nichts zu tun und wird hier nur getrennt erwähnt, weil beide Vorgänge dieselbe Sendung betreffen. Laut Apollo News gingen dazu 402 Beschwerden ein, auch hier läuft ein Mehrfachbeschwerdeverfahren. Die Quellenlage zu dieser zweiten Beschwerde besteht bisher aus Junger Freiheit und Apollo News, also aus Kategorie-3-Quellen.</p>
+
+<h2>Zum Vergleich: der Fall Nuhr beim rbb</h2>
+<p>Ein Blick auf einen anderen Fall zeigt, wie ein solches Verfahren ausgehen kann. In „Nuhr im Ersten XXL“ vom 18. Juni 2026 machte Dieter Nuhr Äußerungen über die Angst von Frauen vor männlicher Gewalt, die Kritiker als Verharmlosung von Femiziden und Täter-Opfer-Umkehr verstanden. Nuhr weist das zurück. Beim rbb gingen 470 Programmbeschwerden ein, Intendantin Ulrike Demmer wies sie zurück. Acht Beschwerdeführende wandten sich an den Rundfunkrat. Dieser gab den Beschwerden am 19. November 2026 mit 13 zu 8 Stimmen bei 3 Enthaltungen statt und stellte einen Verstoß gegen die Programmgrundsätze fest (Übermedien, TV Movie).</p>
+<p>Konkrete Maßnahmen hat der Rundfunkrat bisher nicht verlangt. Laut Übermedien ist die Beratung darüber im Programmausschuss uneins und auf den 20. Januar verschoben. Der rbb erklärte, er halte seine Einschätzung zum Schutz der Satire aufrecht.</p>
+<p>Ein weiterer Vorgang aus dem Umfeld: Ein AfD-Politiker erstattete Strafanzeige gegen den Komiker Kurt Krömer, im Zusammenhang mit dessen Kritik an der AfD und ihren Wählern. Laut <a href="https://www.stuttgarter-zeitung.de/panorama/kritik-an-afd-und-waehlern-nach-afd-anzeige-keine-ermittlungen-gegen-kurt-kroemer-79712680.html">Stuttgarter Zeitung</a> und <a href="https://www.volksstimme.de/panorama/nach-afd-anzeige-keine-ermittlungen-gegen-kurt-kromer-4357879">Volksstimme</a> wurden keine Ermittlungen aufgenommen. Der <a href="https://www.deutschlandfunk.de/afd-politiker-zeigt-kurt-kroemer-an-beschwerden-ueber-jan-boehmermanns-simson-satire-100.html">Deutschlandfunk</a> berichtete über beides gemeinsam. Eine Strafanzeige ist etwas anderes als eine Programmbeschwerde und betrifft nicht die Simson-Szene.</p>
+<div class="box fair">
+<h3>Was der Vergleich zeigt und was nicht</h3>
+<ul>
+<li>Die Parallele ist der Verfahrensweg: Die Intendanz lehnt ab, das Aufsichtsgremium entscheidet danach selbst. Beim rbb kam es anders als von der Senderleitung erwartet.</li>
+<li>Die Fälle sind nicht gleich: Es sind verschiedene Sender (rbb/ARD, ZDF), verschiedene Gremien, und es geht um unterschiedliche Inhalte. Bei Nuhr um Aussagen über Gewalt gegen Frauen, bei Böhmermann um eine Slapstick-Szene, deren Deutung strittig ist.</li>
+<li>Ob der Fernsehrat anders entscheidet als der Rundfunkrat des rbb, lässt sich aus dem Vergleich nicht ableiten.</li>
+</ul>
+</div>
 
 <h2>Einordnung</h2>
-<p>Dokumentiert ist, dass die Debatte erst elf Tage nach der Sendung begann und dann von freien Medien und Bild getragen wurde, bevor die dpa-Meldung am 14. Oktober die etablierten Medien erreichte. Ob Welt, FAZ, SZ, Spiegel und taz berichten, ist offen. Ob die Szene mit den Programmgrundsätzen vereinbar ist, entscheidet der Fernsehrat; dazu siehe <a href="boehmermann-simson-szene-zdf-magazin-royale.html">Teil 1</a>.</p>
+<p>Zur Prüfung steht, ob die Szene mit den Programmgrundsätzen des ZDF vereinbar ist. Die Intendanz hat das bejaht, über die Beschwerden entscheidet aber der Fernsehrat, und das Ergebnis ist offen. Dokumentiert sind der Inhalt der Szene, die Kritik von Siegmund, Welchering und BLV-pro, die Verteidigung durch das ZDF und die unterschiedliche Gewichtung in den Medien: Etablierte Medien bringen vor allem die dpa-Meldung mit ZDF-Position, freie Medien rücken die Gewaltdarstellung und den Zeitpunkt in den Mittelpunkt. Zusätzlich gibt es Medienkritik an der Berichterstattung selbst: Der Freitag wirft den etablierten Medien vor, die Empörung ohne Kontext weiterzutragen, und Böhmermann erhebt den Vorwurf gegenüber Alternativmedien. Beide Vorwürfe sind Positionen, keine belegten Befunde. Beim Fernsehrat steht die Entscheidung noch aus.</p>
 
 <h2>Quellen</h2>
 <ul class="src">
 <li><strong>Kategorie 2 (etablierte Medien):</strong> <a href="https://www.tagesspiegel.de/gesellschaft/medien/dpa-bohmermann-lasst-sich-in-einspieler-auf-simson-moped-uberfahren--sender-verteidigt-szene-16161724.html">Tagesspiegel/dpa</a> · <a href="https://www.onvista.de/news/2026/10-14-zdf-verteidigt-boehmermann-video-nach-beschwerden-0-10-26564057">dpa via onvista</a> · <a href="https://www.stuttgarter-zeitung.de/politik/boehmermann-siegmund-simson-programmbeschwerde-79570042.html">Stuttgarter Zeitung</a> · <a href="https://www.newsroom.de/news/aktuelle-meldungen/vermischtes-3/boehmermanns-schwalbe-warum-die-aufregung-erst-elf-tage-spaeter-kommt-980226/">newsroom.de</a></li>
+<li><strong>Nachrecherche 28.10. und 12.12.:</strong> <a href="https://www.t-online.de/unterhaltung/tv/id_101482210/zdf-und-boehmermann-reagieren-auf-beschwerdeflut-wegen-der-simson-szene.html">t-online</a> · <a href="https://www.derstandard.at/story/3000000344657">DER STANDARD</a> · <a href="https://www.berliner-kurier.de/article/boehmermann-moped-clip-afd-siegmund-tod-10498383">Berliner Kurier</a> · <a href="https://www.freitag.de/autoren/klaus-raab/jan-boehmermann-simson-skandal-wie-blind-viele-medien-rechte-empoerung-verbreiten">der Freitag (Kommentar, Klaus Raab)</a></li>
+<li><strong>Weitere Berichte (Stand 12.12.):</strong> <a href="https://www.bild.de/politik/inland/jan-boehmermann-laesst-sich-als-afd-siegmund-vom-laster-ueberfahren-6ace1a5932c9e7b96d750126">Bild</a> · <a href="https://www.faz.net/aktuell/feuilleton/medien-und-film/medienpolitik/jan-boehmermann-nuetzt-der-afd-als-simson-fahrer-201316971.html">FAZ</a> · <a href="https://www.welt.de/politik/deutschland/article6acf496b77d7df6c69d6ba0e/anspielung-auf-siegmund-boehmermann-auf-simson-vom-lkw-ueberrollt-zdf-erhaelt-beschwerden-im-dreistelligen-bereich.html">Welt</a> · <a href="https://www.welt.de/mediathek/talk/meine-welt-meine-meinung/video6ace5e5da3d42c2e8cd52cf6/zdf-magazin-royale-es-ist-einfach-ein-weiterer-geschmackloser-tiefpunkt-von-jan-boehmermann.html">Welt (Meine Welt, meine Meinung)</a> · <a href="https://www.focus.de/kultur/stars/jan-boehmermann-als-afd-siegmund-ueberrollt-szene-loest-kritik-aus_03587790-0e89-4395-ab51-35aa934b4bb1.html">Focus online</a> · <a href="https://www.deutschlandfunk.de/afd-politiker-zeigt-kurt-kroemer-an-beschwerden-ueber-jan-boehmermanns-simson-satire-100.html">Deutschlandfunk</a> · <a href="https://www.krone.at/4334020">Kronen Zeitung (Österreich)</a></li>
+<li><strong>Stand 12.12.:</strong> <a href="https://uebermedien.de/123259/programmbeschwerde-stattgegeben-aeh-und-was-jetzt/">Übermedien (Nuhr/rbb, Lisa Kräher)</a> · <a href="https://www.tvmovie.de/news/nach-femizid-witz-dieter-nuhr-erhaelt-ruege-vom-rundfunkrat-163012">TV Movie (Nuhr/rbb)</a> · <a href="https://www.t-online.de/unterhaltung/tv/id_101552982/rundfunkrat-gibt-beschwerden-gegen-dieter-nuhrs-show-im-ersten-statt-.html">t-online (Nuhr/rbb)</a></li>
 <li><strong>Unfall Biesenthal:</strong> <a href="https://www.berliner-zeitung.de/article/-bei-biesenthal-vier-jugendliche-sterben-bei-unfall-10475461">Berliner Zeitung</a> · <a href="https://www.infranken.de/deutschland/auto-erfasst-mopeds-beim-ueberholen-vier-tote-bei-unfall-in-brandenburg-art-6401726,PRINT">dpa via inFranken</a></li>
-<li><strong>Kategorie 3 (zugeordnete Meinung und Betroffenenseite):</strong> <a href="https://nius.de/news/boehmermann-siegmund-lkw-zdf">NIUS</a> · <a href="https://nius.de/medien/lkw-fahrerverband-verurteilt-boehmermann-video">NIUS (BLV-pro)</a> · <a href="https://www.tichyseinblick.de/daili-es-sentials/boehmermanns-gewaltfantasien/">Tichys Einblick</a> · <a href="https://x.com/JulianAdrat/status/2109923599934984534">Programmbeschwerde auf X (Julian Adrat)</a></li>
+<li><strong>Kategorie 3 (zugeordnete Meinung und Betroffenenseite):</strong> <a href="https://nius.de/news/boehmermann-siegmund-lkw-zdf">NIUS</a> · <a href="https://nius.de/medien/lkw-fahrerverband-verurteilt-boehmermann-video">NIUS (BLV-pro)</a> · <a href="https://www.tichyseinblick.de/daili-es-sentials/boehmermanns-gewaltfantasien/">Tichys Einblick</a> · <a href="https://apollo-news.net/jan-bhmermann-lsst-ulrich-siegmund-symbolisch-sterben/">Apollo News</a> · <a href="https://unzensuriert.de/346438-politisches-beben-um-boehmermann-video-beatrix-von-storch-fordert-ruecktritt-des-zdf-intendanten/">Unzensuriert</a> · <a href="https://jungefreiheit.de/kultur/medien/2026/jesus-verhoehnt-cdu-abgeordnete-reicht-beschwerde-gegen-boehmermann-ein/">Junge Freiheit (Bosbach-Beschwerde)</a> · <a href="https://x.com/JulianAdrat/status/2109923599934984534">Programmbeschwerde auf X (Julian Adrat)</a></li>
 </ul>
-<p class="note">Offenlegung: Siegmund ist als Betroffener und AfD-Politiker Partei in der Sache, seine Aussagen sind als solche gekennzeichnet. BLV-pro ist als Berufsverband ebenfalls Interessenvertreter.</p>
+<p class="note">Offenlegung: Siegmund ist als Betroffener und AfD-Politiker Partei in der Sache, seine Aussagen sind als solche gekennzeichnet. BLV-pro ist als Berufsverband ebenfalls Interessenvertreter. Beatrix von Storch gehört der AfD an, Caroline Bosbach der CDU, beide sind politische Akteure. Der Freitag-Beitrag ist ein Kommentar und als solcher gekennzeichnet.</p>
 
 <h2>Weiterführende Analysen</h2>
 <ul>
@@ -158,7 +197,7 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding-top:16px;font-fa
 <li><a href="hateaid-fernandes-artikel.html">Der Fall HateAid und Fernandes</a></li>
 </ul>
 
-<footer>Rundfunkkritik.de · Stand 14.10.2026 · Alle Angaben mit Quellenverweis. Hinweise auf Fehler bitte an die Redaktion.</footer>
+<footer>Rundfunkkritik.de · Stand 12.12.2026 · Alle Angaben mit Quellenverweis. Hinweise auf Fehler bitte an die Redaktion.</footer>
 </main>
 <aside data-rk-related style="max-width:44rem;margin:2rem auto;padding:1rem;line-height:1.6;border-top:1px solid #b69554"><strong>Mehr zum Thema Faktenchecks &amp; Einzelfälle</strong><ul><li><a href="/boehmermann-simson-szene-zdf-magazin-royale.html">Die Simson-Szene im ZDF Magazin Royale: Belegtes, Gedeutetes und das Beschwerdeverfahren</a></li>
 <li><a href="/wissenschaft-pruefmasstaebe-windkraft-mrna.html">Prüfmaßstäbe bei Studien: Windkraft und mRNA im Vergleich</a></li>
