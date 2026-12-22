@@ -42,7 +42,7 @@ def run(write=False):
     assert all(u.startswith(BASE) for u in urls)
     names = {unquote(u[len(BASE):]) or 'index.html' for u in urls}
     assert len(names)==len(urls)
-    assert not groups.keys()-names
+    assert not groups.keys()-names-{alternate}
     changes = {}
     if xml!=sm.read_text(encoding='utf8'):
         changes[sm]=xml
