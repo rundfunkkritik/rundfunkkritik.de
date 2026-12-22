@@ -50,8 +50,9 @@ SITES = {
         "counter_rubrik": None,          # rundfunkkritik hat keine Rubrik-Zähler
         "counter_gesamt": r'(\d+)( Beiträge)',
         "footer": """<footer style="text-align:center;padding:32px 16px;margin-top:48px;border-top:1px solid #d4c9b0;font-family:Georgia,'Crimson Pro',serif;font-size:14px;color:#6b6b6b">
-  <a href="/themen.html" style="color:inherit;text-decoration:none">Themen</a> &middot; <a href="/impressum.html" style="color:#6b6b6b;text-decoration:none">Impressum</a> &middot; <a href="/datenschutz.html" style="color:#6b6b6b;text-decoration:none">Datenschutz</a> &middot; <a href="mailto:kontakt@rundfunkkritik.de" style="color:#6b6b6b;text-decoration:none">Kontakt</a>
+  <a href="/themen.html" style="color:inherit;text-decoration:none">Themen</a> &middot; <a href="/impressum.html" style="color:#6b6b6b;text-decoration:none">Impressum</a> &middot; <a href="/datenschutz.html" style="color:#6b6b6b;text-decoration:none">Datenschutz</a> &middot; <span class="e-mail" data-n="tkatnok" data-d="ed.kitirkknufdnur" data-t="Kontakt" style="color:#6b6b6b;text-decoration:none"><noscript>kontakt (at) rundfunkkritik.de</noscript></span>
 </footer>
+<script src="/mail.js" defer></script>
 """,
         "sitemap_eintrag": '  <url>\n    <loc>{url}/{fn}</loc>\n    <lastmod>{datum}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>\n',
         "rubriken": ["Geld &amp; Finanzen", "Recht &amp; Beitrag", "Struktur &amp; Meinungsmache",

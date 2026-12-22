@@ -26,6 +26,8 @@ NOINDEX_PATTERN = re.compile(
 
 
 def strip_html(text: str) -> str:
+    # Kontaktdaten (Name, Anschrift, E-Mail) gehören nicht in den öffentlichen Suchindex
+    text = re.sub(r'<span class="(?:rv|e-mail)"[^>]*>.*?</span>', ' ', text, flags=re.I | re.S)
     text = re.sub(r'<script\b[^>]*>.*?</script>', ' ', text, flags=re.I | re.S)
     text = re.sub(r'<style\b[^>]*>.*?</style>', ' ', text, flags=re.I | re.S)
     text = re.sub(r'<[^>]+>', ' ', text)

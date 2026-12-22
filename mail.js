@@ -22,6 +22,13 @@
   function los() {
     var l = document.querySelectorAll("span.e-mail");
     for (var i = 0; i < l.length; i++) { bau(l[i]); }
+    /* Name, Anschrift, Telefon stehen rueckwaerts im Quelltext. CSS zeigt sie
+       schon richtig an, hier werden sie auch kopier- und vorlesbar. */
+    var v = document.querySelectorAll("span.rv[style]");
+    for (var k = 0; k < v.length; k++) {
+      v[k].textContent = r(v[k].textContent);
+      v[k].removeAttribute("style");
+    }
   }
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", los);
