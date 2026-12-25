@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<link rel="stylesheet" href="/fonts.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Erst laut, dann leise: Medien und der Missklang | rundfunkkritik.de</title>
+<meta name="description" content="Wie Medien widersprüchliche Botschaften erzeugen, warum Korrekturen leiser sind als Fehler und was Sender und Redaktionen gegen den Missklang tun könnten.">
+<style>
+  :root {
+    --navy: #1a2744;
+    --pergament: #f5f0e8;
+    --rot: #c0392b;
+    --gold: #c9a84c;
+    --ocean: #1a5276;
+    --text-dark: #1c1c1c;
+    --text-mid: #3a3a3a;
+    --text-light: #6b6b6b;
+    --border: #d4c9b0;
+    --bg-warm: #faf7f2;
+    --warn-bg: #fdf6ec;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { font-size: 18px; scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg-warm);
+    color: var(--text-dark);
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-weight: 300;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── HEADER ─── */
+  .site-header {
+    background: var(--navy);
+    padding: 0.75rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .site-header a {
+    color: var(--pergament);
+    text-decoration: none;
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    letter-spacing: 0.04em;
+    opacity: 0.85;
+  }
+  .site-header a:hover { opacity: 1; }
+  .site-header span { color: var(--gold); opacity: 0.5; }
+
+  /* ─── HERO ─── */
+  .article-hero {
+    background: var(--navy);
+    padding: 4rem 2rem 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .article-hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 40px,
+      rgba(201,168,76,0.04) 40px,
+      rgba(201,168,76,0.04) 41px
+    );
+  }
+  .hero-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .rubrik {
+    display: inline-block;
+    background: var(--rot);
+    color: white;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+  .article-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 900;
+    color: var(--pergament);
+    line-height: 1.15;
+    margin-bottom: 1.25rem;
+    letter-spacing: -0.01em;
+  }
+  .article-hero h1 em {
+    color: var(--gold);
+    font-style: italic;
+  }
+  .article-hero .deck {
+    font-family: 'Crimson Pro', serif;
+    font-size: 1.2rem;
+    color: rgba(245,240,232,0.78);
+    font-weight: 300;
+    line-height: 1.6;
+    max-width: 700px;
+    margin-bottom: 2rem;
+  }
+  .meta-bar {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    color: rgba(245,240,232,0.45);
+    text-transform: uppercase;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(201,168,76,0.25);
+  }
+  .meta-bar strong { color: var(--gold); }
+
+  /* ─── MAIN LAYOUT ─── */
+  .article-wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 3.5rem 2rem 5rem;
+  }
+
+  /* ─── DISCLAIMER BOX ─── */
+  .disclaimer {
+    background: var(--warn-bg);
+    border-left: 4px solid var(--gold);
+    padding: 1.4rem 1.75rem;
+    margin-bottom: 3rem;
+    font-size: 0.92rem;
+    color: var(--text-mid);
+    line-height: 1.65;
+  }
+  .disclaimer strong {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  /* ─── TYPOGRAPHY ─── */
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin: 3rem 0 1rem;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+  h2::before {
+    content: '§ ';
+    color: var(--gold);
+    font-style: italic;
+  }
+  h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--ocean);
+    margin: 2rem 0 0.75rem;
+    font-style: italic;
+  }
+
+  p {
+    margin-bottom: 1.3rem;
+    font-size: 1rem;
+    color: var(--text-dark);
+  }
+
+  a { color: var(--ocean); text-decoration: underline; text-underline-offset: 3px; }
+  a:hover { color: var(--rot); }
+
+  strong { font-weight: 600; color: var(--text-dark); }
+
+  /* ─── FAKTENTABELLE ─── */
+  .timeline {
+    margin: 2.5rem 0;
+    border: 1px solid var(--border);
+    background: white;
+  }
+  .timeline-header {
+    background: var(--navy);
+    padding: 0.75rem 1.25rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    border-bottom: 1px solid var(--border);
+  }
+  .timeline-item:last-child { border-bottom: none; }
+  .timeline-date {
+    background: var(--pergament);
+    padding: 0.85rem 1rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--navy);
+    font-weight: 500;
+    display: flex;
+    align-items: flex-start;
+    border-right: 1px solid var(--border);
+    line-height: 1.4;
+  }
+  .timeline-text {
+    padding: 0.85rem 1.25rem;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: var(--text-mid);
+  }
+  .timeline-text strong { color: var(--navy); }
+
+  /* ─── FINANZ-KASTEN ─── */
+  .finanz-box {
+    background: var(--navy);
+    color: var(--pergament);
+    padding: 2rem 2rem;
+    margin: 2.5rem 0;
+  }
+  .finanz-box .fb-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.25rem;
+  }
+  .finanz-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    font-size: 0.92rem;
+    gap: 1rem;
+  }
+  .finanz-row:last-child { border-bottom: none; }
+  .finanz-row .label { color: rgba(245,240,232,0.7); flex: 1; }
+  .finanz-row .value { color: var(--gold); font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; white-space: nowrap; }
+  .finanz-row .value.red { color: #e67e73; }
+
+  /* ─── NAMEN-KASTEN ─── */
+  .namen-kasten {
+    background: var(--pergament);
+    border: 1px solid var(--border);
+    padding: 1.5rem 1.75rem;
+    margin: 2.5rem 0;
+  }
+  .namen-kasten .nk-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    margin-bottom: 1rem;
+  }
+  .namen-entry {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.4rem 2rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.92rem;
+    align-items: baseline;
+  }
+  .namen-entry:last-child { border-bottom: none; }
+  .namen-entry .original { font-weight: 600; color: var(--navy); }
+  .namen-entry .uebersetzung { color: var(--text-mid); font-style: italic; }
+  .namen-entry .anmerkung {
+    grid-column: 1 / -1;
+    font-size: 0.82rem;
+    color: var(--text-light);
+    margin-top: 0.1rem;
+  }
+
+  /* ─── NICHT-BEHAUPTUNG ─── */
+  .nicht-box {
+    background: #f0f4f8;
+    border-left: 4px solid var(--rot);
+    padding: 1.5rem 1.75rem;
+    margin: 3rem 0;
+  }
+  .nicht-box .nb-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--rot);
+    margin-bottom: 0.85rem;
+  }
+  .nicht-box ul {
+    list-style: none;
+    padding: 0;
+  }
+  .nicht-box ul li {
+    font-size: 0.92rem;
+    color: var(--text-mid);
+    padding: 0.3rem 0;
+    padding-left: 1.25rem;
+    position: relative;
+    line-height: 1.55;
+  }
+  .nicht-box ul li::before {
+    content: '✗';
+    position: absolute;
+    left: 0;
+    color: var(--rot);
+    font-size: 0.75rem;
+    top: 0.4rem;
+  }
+
+  /* ─── QUELLENVERZEICHNIS ─── */
+  .quellen {
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 2px solid var(--border);
+  }
+  .quellen h2 { font-size: 1.2rem; }
+  .quellen ol {
+    padding-left: 1.4rem;
+    margin-top: 1rem;
+  }
+  .quellen ol li {
+    font-size: 0.82rem;
+    color: var(--text-light);
+    margin-bottom: 0.5rem;
+    line-height: 1.5;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .quellen ol li a {
+    color: var(--ocean);
+    word-break: break-all;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--navy);
+    padding: 2rem;
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    color: rgba(245,240,232,0.35);
+    text-transform: uppercase;
+  }
+
+  /* ─── REVEAL ANIMATION ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ─── PULL QUOTE ─── */
+  blockquote {
+    margin: 2.5rem 0;
+    padding: 1.5rem 2rem;
+    border-left: 3px solid var(--gold);
+    background: rgba(201,168,76,0.06);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-style: italic;
+    color: var(--navy);
+    line-height: 1.55;
+  }
+  blockquote cite {
+    display: block;
+    margin-top: 0.75rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    font-style: normal;
+  }
+
+  @media (max-width: 600px) {
+    .timeline-item { grid-template-columns: 1fr; }
+    .timeline-date { border-right: none; border-bottom: 1px solid var(--border); }
+    .namen-entry { grid-template-columns: 1fr; }
+    .artikel-hero h1 { font-size: 1.8rem; }
+  }
+</style>
+<meta property="og:image" content="https://www.rundfunkkritik.de/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="rubrik" content="Struktur &amp; Meinungsmache">
+<meta name="kachel-titel" content="Erst laut, dann leise: Medien und der Missklang">
+<link rel="canonical" href="https://www.rundfunkkritik.de/erst-laut-dann-leise-medien-dissonanz.html">
+<meta property="og:url" content="https://www.rundfunkkritik.de/erst-laut-dann-leise-medien-dissonanz.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Erst laut, dann leise: Medien und der Missklang">
+<meta property="og:description" content="Wie Medien widersprüchliche Botschaften erzeugen und warum Korrekturen leiser sind als Fehler.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Erst laut, dann leise: Medien und der Missklang", "inLanguage": "de", "url": "https://www.rundfunkkritik.de/erst-laut-dann-leise-medien-dissonanz.html", "mainEntityOfPage": "https://www.rundfunkkritik.de/erst-laut-dann-leise-medien-dissonanz.html", "image": "https://www.rundfunkkritik.de/og-image.png", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "publisher": {"@type": "Organization", "name": "Rundfunkkritik.de", "url": "https://www.rundfunkkritik.de"}}</script>
+</head>
+<body>
+
+<header class="site-header">
+  <a href="index.html">rundfunkkritik.de</a>
+  <span>›</span>
+  <a href="index.html#mechanismen">Strukturanalyse</a>
+</header>
+
+<div class="article-hero">
+  <div class="hero-inner">
+    <div class="rubrik">Strukturanalyse · Medienpsychologie</div>
+    <h1>Erst <em>laut</em>, dann leise:<br>Medien und der Missklang</h1>
+    <p class="deck">
+      Sieben von zehn Internetnutzern in Deutschland meiden Nachrichten zumindest zeitweise.
+      Wie Medien Widersprüche erzeugen, die Menschen erschöpfen, warum Korrekturen so viel leiser sind
+      als die Fehler, und was Sender und Redaktionen besser machen könnten.
+    </p>
+    <div class="meta-bar">
+      <div><strong>Veröffentlicht:</strong> 25. Dezember 2026</div>
+      <div><strong>Kategorie:</strong> Medienpsychologie · Korrekturkultur · Desinformation</div>
+      <div><strong>Beleglage:</strong> Fachstudien, Untersuchungsberichte, Redaktionserklärungen</div>
+    </div>
+  </div>
+</div>
+
+<main class="article-wrap">
+
+  <div class="disclaimer reveal">
+    <strong>Redaktioneller Hinweis</strong>
+    Dieser Artikel beschreibt Mechanismen, keine Absichten. Die Fallbeispiele stammen überwiegend aus den USA,
+    weil sie dort durch Untersuchungsberichte und Erklärungen der Redaktionen selbst gut dokumentiert sind.
+    Ob und wie stark dieselben Muster im deutschen öffentlich-rechtlichen Rundfunk wirken, ist eine offene Frage,
+    die wir hier stellen und nicht beantworten.
+  </div>
+
+  <h2 class="reveal">Der Missklang</h2>
+
+  <p class="reveal">
+    1957 beschrieb der Psychologe Leon Festinger die <strong>kognitive Dissonanz</strong>: den inneren Druck,
+    wenn zwei Überzeugungen nicht zusammenpassen. Wer ihn spürt, sucht einen Ausweg, und das ist selten die
+    Änderung der eigenen Meinung. Häufiger ist es das Wegschauen, das Umdeuten oder der Rückzug. Ein Teil der
+    klassischen Experimente hat einer großen Replikation 2024 nicht standgehalten. Dass Menschen ihr Selbstbild
+    und ihre bisherigen Urteile schützen, ist aber vielfach belegt, auch in der Erinnerung: Eine Nature-Studie
+    zeigte 2023, dass Menschen ihre frühere Corona-Sorge passend zu ihrer heutigen Haltung erinnern.
+  </p>
+
+  <p class="reveal">
+    Medien sind der Ort, an dem die meisten Menschen auf widersprüchliche Botschaften treffen. Sie können
+    den Missklang verstärken oder auflösen. Der Reuters Institute Digital News Report 2025 zeigt, wie es derzeit
+    steht.
+  </p>
+
+  <div class="finanz-box reveal">
+    <div class="fb-title">Nachrichtenmüdigkeit in Deutschland, Reuters Digital News Report 2025</div>
+    <div class="finanz-row">
+      <span class="label">Internetnutzer, die Nachrichten zumindest gelegentlich aktiv meiden</span>
+      <span class="value">71 %</span>
+    </div>
+    <div class="finanz-row">
+      <span class="label">Zum Vergleich 2024</span>
+      <span class="value">69 %</span>
+    </div>
+    <div class="finanz-row">
+      <span class="label">Vermeider mit Hauptgrund „schlechte Stimmung“</span>
+      <span class="value">48 %</span>
+    </div>
+    <div class="finanz-row">
+      <span class="label">18- bis 24-Jährige: erschöpft von der Menge</span>
+      <span class="value">43 %</span>
+    </div>
+    <div class="finanz-row">
+      <span class="label">Anteil, der auf gezielte Verwirrung zurückgeht</span>
+      <span class="value red">nicht belegbar</span>
+    </div>
+  </div>
+
+  <h2 class="reveal">Fünf Wege, wie Medien Dissonanz erzeugen</h2>
+
+  <h3 class="reveal">1. Tempo vor Prüfung</h3>
+  <p class="reveal">
+    Am 26. Mai 2004 veröffentlichte die New York Times eine Erklärung ihrer Herausgeber zur eigenen Irak-Berichterstattung.
+    Sie sei „nicht so gründlich gewesen, wie sie hätte sein sollen“. Redakteure auf mehreren Ebenen seien
+    „vielleicht zu sehr darauf aus gewesen, Exklusivmeldungen ins Blatt zu bringen“. Man hätte die Behauptungen
+    aggressiver überprüfen sollen, als neue Belege kamen oder ausblieben.
+  </p>
+
+  <h3 class="reveal">2. Experten ohne Offenlegung</h3>
+  <p class="reveal">
+    2008 deckte die New York Times auf, dass das Pentagon pensionierte Generäle mit Gesprächsthemen versorgte,
+    die dann als unabhängige Analysten in US-Fernsehsendern auftraten. Viele hatten Verbindungen zu Rüstungsfirmen,
+    die Zuschauer erfuhren davon nichts. Der Reporter David Barstow erhielt dafür 2009 den Pulitzer-Preis.
+  </p>
+
+  <h3 class="reveal">3. Emotionale Zeugen ohne Gegenprüfung</h3>
+  <p class="reveal">
+    Im Oktober 1990 erzählte eine 15-Jährige namens Nayirah US-Abgeordneten unter Tränen, irakische Soldaten hätten
+    in Kuwait Babys aus Brutkästen gerissen. Die Geschichte ging um die Welt. Erst im Januar 1992 wurde bekannt, dass
+    sie die Tochter des kuwaitischen Botschafters war und die Aussage zu einer Kampagne der PR-Agentur Hill &amp; Knowlton
+    gehörte. Amnesty International zog seine Unterstützung später zurück.
+  </p>
+
+  <h3 class="reveal">4. Anpassung an den Algorithmus</h3>
+  <p class="reveal">
+    Nach einer Umstellung des Facebook-Newsfeeds 2018 stellten interne Forscher laut Wall Street Journal fest,
+    dass Verlage und Parteien ihre Beiträge auf Empörung ausrichteten, weil der Algorithmus das belohnte.
+    Der Feed sei „ein wütenderer Ort“ geworden. Redaktionen, die Reichweite brauchen, folgen solchen Anreizen,
+    ob sie wollen oder nicht.
+  </p>
+
+  <h3 class="reveal">5. Wiederholung</h3>
+  <p class="reveal">
+    Aussagen, die man oft hört, wirken wahrer. Eine Studie von 2015 zeigte, dass sogar eigenes Wissen nicht
+    zuverlässig vor diesem Effekt schützt. Die RAND Corporation beschrieb 2016 unter dem Begriff „Firehose of Falsehood“
+    eine Propagandamethode, die genau darauf setzt: viel, schnell, wiederholt, ohne Rücksicht auf Fakten und
+    Widerspruchsfreiheit. RAND schrieb über Russland. Die einzelnen Bausteine finden sich, wie die Beispiele oben zeigen,
+    auch im Westen.
+  </p>
+
+  <h2 class="reveal">Laut gemeldet, leise korrigiert</h2>
+
+  <div class="timeline reveal">
+    <div class="timeline-header">Fehler und Korrektur im Zeitabstand</div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">Okt. 1990 → Jan. 1992</div>
+      <div class="timeline-text">
+        Brutkasten-Aussage vor dem US-Kongress, weltweit verbreitet. Herkunft der Zeugin öffentlich bekannt nach
+        <strong>rund 15 Monaten</strong>, durch einen Gastbeitrag in der New York Times.
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">Feb. 2003 → Juli 2004</div>
+      <div class="timeline-text">
+        Colin Powells Rede vor dem UN-Sicherheitsrat, live übertragen. Der Geheimdienstausschuss des US-Senats nennt viele
+        Angaben darin nach <strong>rund 17 Monaten</strong> „übertrieben, irreführend oder falsch“.
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">2002/03 → Mai 2004</div>
+      <div class="timeline-text">
+        Irak-Berichte der New York Times, teils als Exklusivmeldungen. Die Erklärung der Herausgeber erscheint
+        nach <strong>über einem Jahr</strong>, im vorderen Teil, aber nicht auf Seite eins.
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">2002 → April 2008</div>
+      <div class="timeline-text">
+        Militäranalysten im Fernsehen. Ihre Einbindung durch das Pentagon wird nach <strong>rund sechs Jahren</strong>
+        öffentlich, durch eine Zeitung, nicht durch die Sender.
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">Sept. 2002 → Juli 2016</div>
+      <div class="timeline-text">
+        Britisches Irak-Dossier. Die Chilcot-Untersuchung stellt nach <strong>fast 14 Jahren</strong> fest,
+        die Bedrohung sei „mit einer Gewissheit präsentiert worden, die nicht gerechtfertigt war“.
+      </div>
+    </div>
+  </div>
+
+  <p class="reveal">
+    Das Muster ist strukturell: Der Fehler kommt mit voller Reichweite, die Korrektur Monate oder Jahre später
+    und kleiner. Wer die erste Meldung geglaubt hat, muss bei der Korrektur einen Widerspruch aushalten.
+    Viele tun das nicht, sie bleiben beim ersten Eindruck. Das ist genau die Dissonanz, um die es hier geht.
+  </p>
+
+  <h2 class="reveal">Wie Medien Dissonanz auflösen könnten</h2>
+
+  <p class="reveal">
+    Für die Presse gibt es eine klare Regel. Der Pressekodex verlangt in Ziffer 3, dass ein Publikationsorgan falsche
+    Nachrichten „unverzüglich von sich aus in angemessener Weise richtigzustellen“ hat. Der Deutsche Presserat ist
+    aber nur für Print- und Onlinemedien zuständig, <strong>nicht für den Rundfunk</strong>. Für ARD, ZDF und
+    Deutschlandradio gilt der Medienstaatsvertrag, der in § 26 Objektivität und Unparteilichkeit verlangt.
+    Beschwerden gehen an die Rundfunkräte.
+  </p>
+
+  <p class="reveal">
+    Daraus ergeben sich drei Vorschläge, die wenig kosten:
+  </p>
+
+  <p class="reveal">
+    <strong>Korrektur in gleicher Lautstärke.</strong> Eine Richtigstellung gehört an den Platz, an dem der Fehler stand,
+    in die gleiche Sendung, auf die gleiche Startseite, im gleichen Kanal. Ein zentrales, öffentlich durchsuchbares
+    Korrekturverzeichnis pro Anstalt würde zeigen, wie ernst Fehlerkultur genommen wird.
+  </p>
+
+  <p class="reveal">
+    <strong>Offenlegung von Expertenbindungen.</strong> Wer als Experte auftritt, sollte mit seinen beruflichen und
+    finanziellen Verbindungen zum Thema eingeblendet werden. Der Fall der Pentagon-Analysten zeigt, was ohne diese
+    Regel passieren kann.
+  </p>
+
+  <p class="reveal">
+    <strong>Belegstatus kennzeichnen.</strong> „Bestätigt“, „nach Angaben von“, „nicht unabhängig überprüfbar“:
+    Wenn diese Kennzeichnung sichtbar und einheitlich ist, kann das Publikum selbst gewichten. Ein Widerspruch zwischen
+    zwei Meldungen wird dann erklärbar, statt zu verwirren.
+  </p>
+
+  <h3 class="reveal">Die offene Frage</h3>
+
+  <p class="reveal">
+    Oft wird behauptet, „namhafte Psychiater“ hätten bestätigt, die Flut widersprüchlicher Botschaften solle die Menschen
+    absichtlich verwirren und steuerbar machen. Dafür haben wir keine Fachquelle gefunden. Belegt ist, dass Unsicherheit
+    Menschen empfänglicher für autoritäre Führung macht (Sozialpsychologe Michael Hogg), und dass einzelne Akteure
+    die Methode offen benannt haben, etwa der frühere Trump-Berater Steve Bannon 2018 mit dem Satz, man müsse
+    „die Zone fluten“. Die Frage an Sender und Redaktionen lautet deshalb nicht, ob sie verwirren wollen. Sie lautet:
+    Tun sie genug, um es nicht zu tun?
+  </p>
+
+  <div class="nicht-box reveal">
+    <div class="nb-title">Was wir ausdrücklich nicht behaupten</div>
+    <ul>
+      <li>Dass ARD, ZDF oder Deutschlandradio Desinformation verbreiten. Die Fallbeispiele stammen aus den USA und Großbritannien.</li>
+      <li>Dass hinter Widersprüchen in der Berichterstattung eine Absicht steht. Häufiger sind Tempo, Konkurrenz und echte Unsicherheit.</li>
+      <li>Dass die öffentlich-rechtlichen Anstalten keine Korrekturen veröffentlichen. Wie sie das im Einzelnen handhaben, haben wir hier nicht geprüft.</li>
+      <li>Dass Nachrichtenvermeidung vor allem auf Verwirrung zurückgeht. Laut Reuters-Report ist die Stimmung der häufigste Grund.</li>
+      <li>Dass die Dissonanztheorie in allen Teilen gesichert ist. Ein Teil der klassischen Experimente ist umstritten.</li>
+    </ul>
+  </div>
+
+  <p class="reveal">
+    Was wir behaupten: Fehler kommen laut, Korrekturen leise, und dieser Abstand erzeugt Misstrauen, das sich nicht
+    mit Appellen beheben lässt. Ob die Beitragszahler ein öffentlich einsehbares Korrekturregister ihrer Anstalten
+    verdienen, ist die Frage, die wir stellen.
+  </p>
+
+  <div class="quellen reveal">
+    <h2>Quellen &amp; Belege</h2>
+    <ol>
+      <li>Leibniz-Institut für Medienforschung (HBI): Deutsche Ergebnisse des Reuters Institute Digital News Report 2025 — <a href="https://leibniz-hbi.de/en/hbi-news/pressinfo/german-findings-of-the-reuters-institute-digital-news-report-2025/" target="_blank" rel="noopener">leibniz-hbi.de</a></li>
+      <li>Festinger &amp; Carlsmith: Cognitive Consequences of Forced Compliance, 1959 — <a href="https://psychclassics.yorku.ca/Festinger/" target="_blank" rel="noopener">psychclassics.yorku.ca</a></li>
+      <li>Association for Psychological Science: Multilab Replication Challenges Long-held Theories on Cognitive Dissonance, 2024 — <a href="https://www.psychologicalscience.org/observer/multilab-replication-cognitive-dissonance" target="_blank" rel="noopener">psychologicalscience.org</a></li>
+      <li>Sprengholz, Henkel, Böhm, Betsch: Historical narratives about the COVID-19 pandemic are motivationally biased, Nature 2023 — <a href="https://www.nature.com/articles/s41586-023-06674-5" target="_blank" rel="noopener">nature.com</a></li>
+      <li>NBC News: N.Y. Times lists problems in war coverage (Erklärung der Herausgeber, Mai 2004) — <a href="https://www.nbcnews.com/news/amp/wbna5066178" target="_blank" rel="noopener">nbcnews.com</a></li>
+      <li>PBS NewsHour: The New York Times WMD Coverage, 2004 — <a href="https://www.pbs.org/newshour/show/the-new-york-times-wmd-coverage" target="_blank" rel="noopener">pbs.org</a></li>
+      <li>Pulitzer-Preis 2009, Investigative Reporting, David Barstow — <a href="https://www.pulitzer.org/winners/david-barstow" target="_blank" rel="noopener">pulitzer.org</a></li>
+      <li>NPR: Pentagon used military analysts to deliver message, 1.5.2008 — <a href="https://www.npr.org/2008/05/01/90111757/pentagon-used-military-analysts-to-deliver-message" target="_blank" rel="noopener">npr.org</a></li>
+      <li>Wikipedia: Nayirah testimony (mit Verweis auf John MacArthur, New York Times, 6.1.1992) — <a href="https://en.wikipedia.org/wiki/Nayirah_testimony" target="_blank" rel="noopener">wikipedia.org</a></li>
+      <li>US-Senat, Geheimdienstausschuss: Schlussfolgerungen zum Irak-Bericht, Juli 2004 — <a href="https://www.nbcnews.com/id/wbna5403731" target="_blank" rel="noopener">nbcnews.com</a></li>
+      <li>Irish Times: Chilcot report, summary of main findings, 6.7.2016 — <a href="https://www.irishtimes.com/news/world/uk/chilcot-report-summary-of-main-findings-1.2712364" target="_blank" rel="noopener">irishtimes.com</a></li>
+      <li>Columbia Journalism Review: Journal series reveals concerns, inaction at Facebook, 16.9.2021 — <a href="https://www.cjr.org/the_media_today/journal-series-reveals-concerns-inaction-at-facebook.php" target="_blank" rel="noopener">cjr.org</a></li>
+      <li>Fazio u. a.: Knowledge does not protect against illusory truth, 2015 — <a href="https://pubmed.ncbi.nlm.nih.gov/26301795/" target="_blank" rel="noopener">pubmed.ncbi.nlm.nih.gov</a></li>
+      <li>Paul &amp; Matthews: The Russian „Firehose of Falsehood“ Propaganda Model, RAND 2016 — <a href="https://www.rand.org/pubs/perspectives/PE198.html" target="_blank" rel="noopener">rand.org</a></li>
+      <li>Deutscher Presserat: Pressekodex, Ziffer 3, und Beschwerdeordnung (Zuständigkeit ohne Rundfunk) — <a href="https://www.lobbyregister.bundestag.de/media/2d/02/274062/Pressekodex-Presserat-2021.pdf" target="_blank" rel="noopener">Pressekodex (PDF)</a></li>
+      <li>Medienstaatsvertrag, § 26 Auftrag — <a href="https://www.gesetze-bayern.de/Content/Document/MStV-26" target="_blank" rel="noopener">gesetze-bayern.de</a></li>
+      <li>Association for Psychological Science: Extremist Groups Appeal to Those Uncertain About Identity (Hogg), 2014 — <a href="https://www.psychologicalscience.org/publications/observer/obsonline/extremist-groups-appeal-to-those-uncertain-about-identity.html" target="_blank" rel="noopener">psychologicalscience.org</a></li>
+      <li>CNN: Das Bannon-Zitat „flood the zone“, 16.11.2021 — <a href="https://amp.cnn.com/cnn/2021/11/16/media/steve-bannon-reliable-sources" target="_blank" rel="noopener">cnn.com</a></li>
+    </ol>
+    <p style="font-size:.85rem;margin-top:1rem">KI-Transparenzhinweis (Art. 50 EU-KI-VO): Recherche und Entwurf dieses Beitrags entstanden mit Unterstützung von Claude (Anthropic) und wurden redaktionell geprüft.</p>
+  </div>
+
+</main>
+
+
+<footer>rundfunkkritik.de · Strukturelle Medienanalyse</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+
+<aside data-rk-related style="max-width:44rem;margin:2rem auto;padding:1rem;line-height:1.6;border-top:1px solid #b69554"><strong>Mehr zum Thema Struktur &amp; Meinungsmache</strong><ul><li><a href="/rk-oerr-wef-berichterstattung.html">Das WEF im ÖRR: Harmlose Wohltäter, kritische Verschwörungstheoretiker</a></li>
+<li><a href="/rk-br-quer-corona-fruehwarner.html">Frühwarner als Verschwörungstheoretiker: BR quer, der WHO-Alarm und der WEF-Kontext</a></li>
+<li><a href="/pjakin-kob-desinformation.html">Der „Globale Prädiktor“: Pjakin, KOB und das Sechs-Ebenen-Modell</a></li>
+</ul></aside>
+<footer style="text-align:center;padding:32px 16px;margin-top:48px;border-top:1px solid #d4c9b0;font-family:Georgia,'Crimson Pro',serif;font-size:14px;color:#6b6b6b">
+  <a href="/themen.html" style="color:inherit;text-decoration:none">Themen</a> &middot; <a href="/impressum.html" style="color:#6b6b6b;text-decoration:none">Impressum</a> &middot; <a href="/datenschutz.html" style="color:#6b6b6b;text-decoration:none">Datenschutz</a> &middot; <span class="e-mail" data-n="tkatnok" data-d="ed.kitirkknufdnur" data-t="Kontakt" style="color:#6b6b6b;text-decoration:none"><noscript>kontakt (at) rundfunkkritik.de</noscript></span>
+</footer>
+  <script src="/mail.js" defer></script>
+</body>
+</html>
