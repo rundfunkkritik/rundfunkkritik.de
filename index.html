@@ -229,7 +229,16 @@ footer{background:var(--navy);padding:3rem 1.5rem 2rem}
     transition: border-color .2s;
   }
   .search-input:focus { border-color: var(--accent); }
-  .card-hidden { display: none !important; }
+  @media (max-width: 760px) { .search-input { font-size: 16px; } }
+  #suche-info { font-size: 0.85rem; color: var(--text-light); padding: 0.8rem 0 0.4rem; }
+  #suche-info:empty { display: none; }
+  #suche-treffer { list-style: none; margin: 0; padding: 0; max-height: 70vh; overflow: auto; background: var(--bg-card); }
+  #suche-treffer li { border-bottom: 1px solid var(--border); }
+  #suche-treffer a { display: block; padding: 0.8rem 1.1rem; color: var(--text-dark); text-decoration: none; border-left: 3px solid transparent; }
+  #suche-treffer a:hover, #suche-treffer a:focus-visible { background: var(--pergament); border-left-color: var(--rot); outline: none; }
+  #suche-treffer strong { display: block; color: var(--navy); font-size: 1.02rem; line-height: 1.35; }
+  #suche-treffer span { display: block; margin-top: 0.25rem; font-size: 0.85rem; line-height: 1.45; color: var(--text-mid); }
+  #suche-treffer mark { background: rgba(201,168,76,.4); color: inherit; padding: 0 1px; }
 </style>
 <meta property="og:image" content="https://www.rundfunkkritik.de/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -1630,30 +1639,82 @@ document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
 
 
 <script>
+// Volltextsuche: search-index.json entsteht mit scripts/build_search_index.py
 (function(){
   const inp = document.getElementById('artikel-suche');
   if (!inp) return;
-  // Kein-Ergebnis-Meldung einfügen
-  const grid = document.querySelector('.feature-grid');
-  let noResult = document.getElementById('suche-leer');
-  if (!noResult && grid) {
-    noResult = document.createElement('p');
-    noResult.id = 'suche-leer';
-    noResult.style.cssText = 'display:none;color:var(--text-light);font-family:var(--mono,monospace);font-size:0.75rem;letter-spacing:0.08em;padding:1.5rem 0 0.5rem;';
-    noResult.textContent = 'Kein Artikel gefunden.';
-    grid.parentNode.insertBefore(noResult, grid.nextSibling);
+  const D = document, info = D.createElement('div'), liste = D.createElement('ul');
+  info.id = 'suche-info'; info.setAttribute('aria-live', 'polite');
+  liste.id = 'suche-treffer';
+  inp.parentNode.append(info, liste);
+  let idx = null, laden = false, fehler = false, timer;
+  const norm = s => (s || '').toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  function begriffe(q) {
+    const r = [];
+    norm(q).replace(/["„“”«»]([^"„“”«»]+)["„“”«»]/g, (_, p) => { p = p.trim().replace(/\s+/g,' '); if (p) r.push(p); return ' '; })
+      .replace(/["„“”«»]/g,' ').split(/\s+/).forEach(w => { if (w) r.push(w); });
+    return r;
   }
-  inp.addEventListener('input', function() {
-    const q = this.value.toLowerCase().trim();
-    let visible = 0;
-    document.querySelectorAll('.feature-card, .card, .aside-card, .kurz-card').forEach(function(card) {
-      const txt = card.textContent.toLowerCase();
-      const hide = q.length > 1 && !txt.includes(q);
-      card.classList.toggle('card-hidden', hide);
-      if (!hide) visible++;
+  const muster = ts => new RegExp(ts.slice().sort((a,b) => b.length - a.length).map(t => t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')
+    .replace(/ae/g,'(?:ae|ä)').replace(/oe/g,'(?:oe|ö)').replace(/ue/g,'(?:ue|ü)').replace(/ss/g,'(?:ss|ß)')).join('|'), 'gi');
+  function lade() {
+    if (idx || laden) return;
+    laden = true; fehler = false;
+    fetch('/search-index.json', {cache: 'no-cache'}).then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => {
+      idx = d.filter(e => e.url !== '/' && !/^\/(readme|_)/i.test(e.url)).map(e => {
+        const t = e.title.trim(), roh = e.content, p = roh.lastIndexOf(t, 1500);
+        const b = p > -1 ? roh.slice(p + t.length).trim() : roh;
+        return {u: e.url + '.html', t: t, b: b, nt: norm(t), nb: norm(b)};
+      });
+      laden = false; zeige();
+    }).catch(() => { laden = false; fehler = true; zeige(); });
+  }
+  function markiere(el, text, re) {
+    let pos = 0, m; re.lastIndex = 0;
+    while ((m = re.exec(text))) {
+      el.append(text.slice(pos, m.index));
+      const k = D.createElement('mark'); k.textContent = m[0]; el.append(k); pos = m.index + m[0].length;
+    }
+    el.append(text.slice(pos));
+  }
+  function auszug(b, re) {
+    re.lastIndex = 0;
+    const m = re.exec(b), i = m ? m.index : 0, l = m ? m[0].length : 0;
+    let a = Math.max(0, i - 70), e = Math.min(b.length, i + 170);
+    if (a > 0) { const s = b.indexOf(' ', a); if (s > -1 && s < i) a = s + 1; }
+    if (e < b.length) { const z = b.lastIndexOf(' ', e); if (z > i + l) e = z; }
+    return (a > 0 ? '… ' : '') + b.slice(a, e) + (e < b.length ? ' …' : '');
+  }
+  function zeige() {
+    const q = inp.value.trim(), ts = begriffe(q);
+    liste.textContent = ''; info.textContent = '';
+    if (norm(q).length < 2 || !ts.length) return;
+    if (fehler) { info.textContent = 'Die Suche ist gerade nicht erreichbar. Bitte später noch einmal versuchen.'; return; }
+    if (!idx) { info.textContent = 'Archiv wird geladen …'; lade(); return; }
+    const r = [];
+    idx.forEach(it => {
+      let s = 0;
+      for (const t of ts) {
+        let p = it.nt.includes(t) ? 100 : 0, n = 0, j = -1;
+        while (n < 15 && (j = it.nb.indexOf(t, j + 1)) > -1) n++;
+        p += n; if (!p) return; s += p;
+      }
+      r.push([s, it]);
     });
-    if (noResult) noResult.style.display = (q.length > 1 && visible === 0) ? 'block' : 'none';
-  });
+    r.sort((a, b) => b[0] - a[0]);
+    const re = muster(ts), f = D.createDocumentFragment();
+    r.forEach(([, it]) => {
+      const li = D.createElement('li'), a = D.createElement('a'), t = D.createElement('strong'), x = D.createElement('span');
+      a.href = it.u; markiere(t, it.t, re); markiere(x, auszug(it.b, re), re);
+      a.append(t, x); li.append(a); f.append(li);
+    });
+    liste.append(f); liste.scrollTop = 0;
+    info.textContent = r.length ? r.length + ' Treffer im Volltext von ' + idx.length + ' Beiträgen' : 'Keine Treffer für „' + q + '“.';
+  }
+  inp.addEventListener('focus', () => { fehler = false; lade(); });
+  inp.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(zeige, 100); });
+  inp.addEventListener('keydown', e => { if (e.key === 'Escape') { inp.value = ''; zeige(); } });
+  if (inp.value) zeige();
 })();
 
   // Ganzes Feature-Card anklickbar
