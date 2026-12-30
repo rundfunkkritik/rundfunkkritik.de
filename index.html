@@ -62,6 +62,16 @@ nav a:not(.nav-brand):hover{color:var(--gold)}
 .stat-label{font-family:'JetBrains Mono',monospace;font-size:0.58rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(245,240,232,0.45);display:block;margin-top:0.35rem}
 
 
+/* ── GEZ-TICKER ── */
+.gez-ticker{border:1px solid rgba(201,168,76,0.45);background:rgba(0,0,0,0.22);padding:1.5rem 1.25rem 1.1rem;margin:0 0 2.5rem}
+.gez-titel{font-family:'JetBrains Mono',monospace;font-size:0.65rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);margin-bottom:1.1rem}
+.gez-zahlen{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:1.25rem}
+.gez-wert{font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums;font-size:clamp(1.1rem,5.6vw,2.1rem);font-weight:700;color:#fff;display:block;line-height:1.2;white-space:nowrap}
+.gez-text{display:block;font-size:0.95rem;color:rgba(245,240,232,0.8);margin-top:0.3rem;line-height:1.4}
+.gez-countdown{display:block;font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--gold);margin-top:0.35rem}
+.gez-ticker .gez-quelle{font-size:0.78rem;color:rgba(245,240,232,0.55);margin:1.1rem auto 0;line-height:1.5;max-width:none}
+.gez-quelle a{color:rgba(245,240,232,0.8)}
+
 /* ── SECTIONS ── */
 section{padding:4rem 1.5rem}
 .section-inner{max-width:1100px;margin:0 auto}
@@ -271,10 +281,25 @@ footer{background:var(--navy);padding:3rem 1.5rem 2rem}
     <div class="hero-label">Unabhängige Strukturanalyse</div>
     <h1>Was der ÖRR <em>wirklich</em> ist</h1>
     <p>Der öffentlich-rechtliche Rundfunk erfüllt seinen Verfassungsauftrag strukturell nicht. Keine Polemik. Keine Verschwörungstheorie. Belegt durch Wissenschaft, Rechtsprechung und die eigenen Dokumente der Sender.</p>
+    <div class="gez-ticker">
+      <div class="gez-titel">GEZ-Ticker · Rundfunkbeitrag</div>
+      <div class="gez-zahlen">
+        <div>
+          <span class="gez-wert" id="gez-seit-oeffnen">–</span>
+          <span class="gez-text">eingenommen, seit du diese Seite geöffnet hast (je Sekunde rund 277 Euro)</span>
+        </div>
+        <div>
+          <span class="gez-wert" id="gez-seit-2027">–</span>
+          <span class="gez-text">Einnahmen seit dem 1.&nbsp;Januar 2027, 0 Uhr</span>
+          <span class="gez-countdown" id="gez-countdown"><noscript>Der Zähler braucht JavaScript.</noscript></span>
+        </div>
+      </div>
+      <p class="gez-quelle">Hochrechnung, keine Live-Daten: 8,72 Milliarden Euro Beitragserträge im Jahr 2025, gleichmäßig auf jede Sekunde verteilt. Quelle: <a href="https://www.rundfunkbeitrag.de/presse-und-aktuelles/presse/beitragsservice-stellt-jahresbericht-2025-vor-rundfunkbeitragsertraege-leicht-ruecklaeufig-entwicklung-insgesamt-stabil" target="_blank" rel="noopener">Beitragsservice (früher GEZ), Jahresbericht 2025</a>.</p>
+    </div>
     <div class="hero-stats">
       <div class="stat"><span class="stat-value">10</span><span class="stat-label">Systemische Mechanismen</span></div>
       <div class="stat"><span class="stat-value">31</span><span class="stat-label">Dokumentierte Belege</span></div>
-      <div class="stat"><span class="stat-value">8,5 Mrd.</span><span class="stat-label">Euro Zwangsbeiträge / Jahr</span></div>
+      <div class="stat"><span class="stat-value">8,7 Mrd.</span><span class="stat-label">Euro Zwangsbeiträge / Jahr</span></div>
       <div class="stat"><span class="stat-value">~0%</span><span class="stat-label">Erfolgsquote Bürgerbeschwerden</span></div>
     </div>
   </div>
@@ -1762,5 +1787,6 @@ document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
   });
 </script>
   <script src="/mail.js" defer></script>
+<script src="/gez-ticker.js" defer></script>
 </body>
 </html>
