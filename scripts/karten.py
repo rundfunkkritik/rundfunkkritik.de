@@ -26,6 +26,18 @@ KARTEN = [
        satz="Mehrerträge 2023 gegenüber 2022", zusatz="Hauptursache laut Beitragsservice: der Abgleich 2022.",
        quelle="Beitragsservice, FAQ zum Jahresbericht 2023",
        ziel="/meldedatenabgleich-2026.html", ziel_text="Zum Meldedatenabgleich 2026"),
+  dict(id="vollstreckung", rubrik="Offene Beiträge 2025", zahl="1,39 Mio.",
+       satz="Vollstreckungsersuchen in einem Jahr", zusatz="2024 waren es 1,59 Millionen.",
+       quelle="Beitragsservice, FAQ zum Jahresbericht 2025",
+       ziel="/vollstreckung-beitragsservice.html", ziel_text="Zum Beitrag über die Vollstreckung"),
+  dict(id="einzug", rubrik="Beitragseinzug 2025", zahl="191,4 Mio. €",
+       satz="kostete das Einziehen des Beitrags", zusatz="Rund zwei Prozent der Beitragserträge.",
+       quelle="Beitragsservice, Jahresbericht 2025, nach PC-Welt",
+       ziel="/rundfunkbeitrag_relevanz_2026.html", ziel_text="Zum Rundfunkbeitrag"),
+  dict(id="grimme", rubrik="Grimme-Preis", zahl="WDR + ZDF",
+       satz="sind Gesellschafter des Grimme-Instituts", zusatz="Anteil: je zehn Prozent. Über die Preise entscheidet eine Jury.",
+       quelle="Landesanstalt für Medien NRW, Beteiligungsbericht 2023",
+       ziel="/preiskultur-oerr.html", ziel_text="Zur Preiskultur"),
 ]
 
 FONTS = "".join(
@@ -44,7 +56,7 @@ body{{width:{w}px;height:{h}px;background:#1a2744;color:#f5f0e8;font-family:C,se
 .r{{height:100%;border:2px solid rgba(201,168,76,.55);padding:{g('40px 56px','64px 60px')};display:flex;flex-direction:column}}
 .k{{font:600 {g(24,28)}px M;letter-spacing:.14em;text-transform:uppercase;color:#c9a84c}}
 .m{{flex:1;display:flex;flex-direction:column;justify-content:center}}
-.z{{font:600 {g(140,150)}px M;letter-spacing:-.04em;color:#fff;line-height:1.1;white-space:nowrap}}
+.z{{font:600 {(g(140,150) if len(k['zahl']) < 11 else g(130,118))}px M;letter-spacing:-.04em;color:#fff;line-height:1.1;white-space:nowrap}}
 .s{{font:700 {g(46,64)}px/1.2 P;margin-top:{g(14,30)}px}}
 .strich{{width:110px;height:6px;background:#c0392b;margin:{g(22,40)}px 0}}
 .t{{font-size:{g(32,42)}px;line-height:1.35}}
