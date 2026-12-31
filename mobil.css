@@ -1,0 +1,25 @@
+/* Mobile Korrekturen, gilt fuer alle Seiten, nur auf schmalen Bildschirmen */
+@media (max-width:700px){
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  body{overflow-wrap:break-word}
+  h1,h2,h3,h4{overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
+  h1{font-size:clamp(1.5rem,7.2vw,2rem)!important;line-height:1.25!important}
+  img,video,iframe,svg{max-width:100%}
+  img,video{height:auto}
+  li a,.quellen a{overflow-wrap:anywhere}
+  .section-header{flex-wrap:wrap}
+  .section-tag{white-space:normal!important}
+  .quellen,.infographic,.org-chart{max-width:100%;box-sizing:border-box;min-width:0;overflow-x:auto}
+  pre{overflow-x:auto;max-width:100%}
+  /* breite Tabellen seitlich wischbar */
+  table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  /* Raster-Kinder duerfen schrumpfen */
+  [class*="grid"]>*,[class*="vergleich"]>*{min-width:0;overflow-wrap:break-word}
+  .fact-grid{grid-template-columns:minmax(0,1fr)!important}
+  .container>header{padding-top:0!important;margin-top:0!important}
+  /* Kopfzeile und Navigation umbrechen */
+  nav,nav ul,.nav-links,header.site-header,div.site-header{flex-wrap:wrap!important;height:auto!important;max-width:100%}
+  nav a,.site-header a{white-space:normal!important}
+  .meta-row,.fiktiv-banner{flex-wrap:wrap}
+  .fiktiv-text,.rubrik-pill,.source-badge,.datum{white-space:normal!important}
+}
