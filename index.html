@@ -181,6 +181,14 @@ section{padding:4rem 1.5rem}
 .vc-link{font-family:'JetBrains Mono',monospace;font-size:0.58rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--ocean);text-decoration:none}
 .vc-link:hover{color:var(--rot)}
 .vc-link::after{content:' →'}
+.video-haupt{max-width:820px;margin:0 auto 2.5rem;background:var(--bg-card);border:1px solid var(--border)}
+.video-klick{display:block;position:relative;aspect-ratio:16/9;background:var(--navy)}
+.video-klick img{display:block;width:100%;height:100%;object-fit:cover}
+.video-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:var(--rot);display:flex;align-items:center;justify-content:center;transition:background 0.2s}
+.video-play::before{content:'';border-style:solid;border-width:14px 0 14px 23px;border-color:transparent transparent transparent #fff;margin-left:6px}
+.video-klick:hover .video-play{background:#a93226}
+.video-klick:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.video-hinweis{font-size:0.8rem;color:var(--text-light);line-height:1.5;margin-bottom:0.75rem}
 
 /* ── ÜBER ── */
 #ueber{background:var(--pergament)}
@@ -298,7 +306,7 @@ footer{background:var(--navy);padding:3rem 1.5rem 2rem}
       </div>
       <p class="gez-gesamt">Mit allen Einnahmen, etwa auch Werbung, kamen ARD, ZDF und Deutschlandradio 2025 auf <strong>rund 10 Milliarden Euro</strong> (<a href="https://medien.epd.de/article/5662" target="_blank" rel="noopener">epd medien</a>). Der Zähler rechnet nur mit dem Rundfunkbeitrag.</p>
       <p class="gez-quelle">Hochrechnung, keine Live-Daten: 8,72 Milliarden Euro Beitragserträge im Jahr 2025, gleichmäßig auf jede Sekunde verteilt. Quelle: <a href="https://www.rundfunkbeitrag.de/presse-und-aktuelles/presse/beitragsservice-stellt-jahresbericht-2025-vor-rundfunkbeitragsertraege-leicht-ruecklaeufig-entwicklung-insgesamt-stabil" target="_blank" rel="noopener">Beitragsservice (früher GEZ), Jahresbericht 2025</a>.</p>
-      <p class="gez-gesamt"><a href="/karten.html">Zahlen als Karte teilen →</a></p>
+      <p class="gez-gesamt"><a href="#video-60-sekunden">60 Sekunden Rundfunkbeitrag als Video →</a><br><a href="/karten.html">Zahlen als Karte teilen →</a></p>
     </div>
     <div class="hero-stats">
       <div class="stat"><span class="stat-value">10</span><span class="stat-label">Systemische Mechanismen</span></div>
@@ -1574,7 +1582,19 @@ footer{background:var(--navy);padding:3rem 1.5rem 2rem}
   <div class="section-inner">
     <div class="section-header reveal">
       <h2>Video-Ressourcen</h2>
-      <span class="section-tag">Ausgewählte Playlists zur Vertiefung</span>
+      <span class="section-tag">Eigenes Video · Playlists zur Vertiefung</span>
+    </div>
+    <div class="video-haupt" id="video-60-sekunden">
+      <a class="video-klick" href="https://www.youtube.com/watch?v=5G76iwQn7D0" target="_blank" rel="noopener" aria-label="Video auf YouTube ansehen: 60 Sekunden Rundfunkbeitrag (neuer Tab)">
+        <img src="/video-60-sekunden-rundfunkbeitrag.webp" width="1200" height="675" alt="Standbild aus dem Video: 277 Euro Rundfunkbeitrag in jeder Sekunde" loading="lazy">
+        <span class="video-play" aria-hidden="true"></span>
+      </a>
+      <div class="vc-top"><div class="vc-label">Video · 1 Minute</div><div class="vc-title">60 Sekunden Rundfunkbeitrag: Was kommt zusammen?</div></div>
+      <div class="vc-body">
+        <p class="vc-desc">Während dieses Video läuft, kommen rund 16.600 Euro Rundfunkbeitrag zusammen. Hochrechnung aus dem Jahresbericht 2025 des Beitragsservice.</p>
+        <p class="video-hinweis">Bild und Stimme: KI-generiert</p>
+        <a class="vc-link" href="https://www.youtube.com/watch?v=5G76iwQn7D0" target="_blank" rel="noopener">Auf YouTube ansehen</a>
+      </div>
     </div>
     <div class="video-grid">
       <div class="video-card reveal">
