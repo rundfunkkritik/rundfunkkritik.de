@@ -108,6 +108,8 @@ def block(k):
 <div class="knoepfe">
 <button type="button" hidden data-bild="/karten/{k['id']}-quadrat.png" data-text="{escape(text + ' ' + link)}">Bild teilen</button>
 <a href="/karten/{k['id']}-quadrat.png" download>Herunterladen</a>
+<a href="https://www.facebook.com/sharer/sharer.php?u={q(link, safe='')}" target="_blank" rel="noopener">Facebook</a>
+<a href="https://www.pinterest.com/pin/create/button/?url={q(link, safe='')}&amp;media={q(URL + '/karten/' + k['id'] + '-pin.png', safe='')}&amp;description={q(text)}" target="_blank" rel="noopener">Pinterest</a>
 <a href="https://wa.me/?text={q(text + ' ' + link)}" target="_blank" rel="noopener">WhatsApp</a>
 <a href="https://t.me/share/url?url={q(link)}&amp;text={q(text)}" target="_blank" rel="noopener">Telegram</a>
 <a href="https://twitter.com/intent/tweet?url={q(link)}&amp;text={q(text)}" target="_blank" rel="noopener">X</a>
@@ -123,7 +125,7 @@ def main():
         b = p.chromium.launch()
         pg = b.new_page()
         for k in KARTEN:
-            for name, w, h in [("quadrat",1080,1080), ("quer",1200,630)]:
+            for name, w, h in [("quadrat",1080,1080), ("quer",1200,630), ("pin",1000,1500)]:
                 tmp.write_text(bild_html(k, w, h), encoding="utf-8")
                 pg.set_viewport_size({"width": w, "height": h})
                 pg.goto(tmp.as_uri()); pg.evaluate("document.fonts.ready")
@@ -139,7 +141,7 @@ def main():
     (ROOT / "karten.html").write_text(seite(
         "Karten zum Teilen – Rundfunkkritik.de", "Zahlen zum Rundfunkbeitrag als Karte, mit Quelle, zum Weiterschicken.",
         "/karten.html", "ticker",
-        '<h1>Karten zum Teilen</h1>\n<p>Eine Zahl, eine Quelle, ein Klick.</p>\n<div class="raster">' + "".join(map(block, KARTEN)) + "</div>",
+        '<h1>Karten zum Teilen</h1>\n<p>Eine Zahl, eine Quelle, ein Klick. Für Instagram und TikTok: Bild herunterladen und in der App hochladen.</p>\n<div class="raster">' + "".join(map(block, KARTEN)) + "</div>",
         False), encoding="utf-8")
 
 main()
